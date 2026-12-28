@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.buildenv/
+build/
+dist/
+*.spec
+node_modules/
+*.pcap
+*.pcapng
+*.uprj
+Q8-Audio-Diagnostics*.json
+Q8-Level-Comparison*.json
+state.json
+config.json
+companion-token.txt
+mvr-engine.exe

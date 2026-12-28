@@ -1,0 +1,63 @@
+name: Test and build Q8 Windows executable
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: q8-build-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      Q8_DISABLE_AUTO_DISCOVERY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: companion-modules/q8-group-controller/package-lock.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - name: Build MVR from source, test and bundle
+        shell: cmd
+        run: BUILD_WINDOWS_EXE.cmd
+      - name: Smoke test standalone executable
+        shell: pwsh
+        run: |
+          $temp = Join-Path $env:RUNNER_TEMP 'q8-smoke'
+          New-Item -ItemType Directory -Force $temp | Out-Null
+          $env:APPDATA = $temp
+          $env:LOCALAPPDATA = $temp
+          $p = Start-Process -FilePath .\dist\Q8_Switch_v0.8.1.exe -PassThru
+          try {
+            Start-Sleep -Seconds 10
+            if ($p.HasExited) { throw "Executable exited early ($($p.ExitCode))" }
+          } finally {
+            if (!$p.HasExited) { Stop-Process -Id $p.Id -Force }
+          }
+      - name: Write SHA256 checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash .\dist\Q8_Switch_v0.8.1.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  Q8_Switch_v0.8.1.exe" | Out-File -Encoding ascii .\dist\SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Q8-Switch-Windows-x64
+          path: |
+            dist/Q8_Switch_v0.8.1.exe
+            dist/SHA256SUMS.txt
+          if-no-files-found: error

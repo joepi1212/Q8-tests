@@ -59,7 +59,7 @@ class StateToggle(Pill):
             except tk.TclError:pass
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('Q8 Switch • V0.8.0 | Offline Audio Lab'); self.geometry('900x650'); self.minsize(720,500); self.configure(bg=BG)
+        super().__init__(); self.title('Q8 Switch • V0.8.1 | Audio Monitoring'); self.geometry('900x650'); self.minsize(720,500); self.configure(bg=BG)
         self.configfile=config_path(); self.config_error=None
         try:self.config=load(self.configfile)
         except Exception as e:self.config={'version':1,'devices':{}}; self.config_error=str(e)
@@ -448,7 +448,7 @@ class App(tk.Tk):
         if hasattr(self,'remote_summary'):
             self.remote_summary.set('Companion • '+('READY FOR SWITCHING' if self.remote_enabled.get() and ready else reason or 'NOT READY'))
         mvr_rows,mvr_context=self.mvr_tab.remote_state() if hasattr(self,'mvr_tab') else ([],None)
-        self.bridge.publish({'audio_inputs':self.audio_tab.embedded_status() if hasattr(self,'audio_tab') else [],'mvr_presets':mvr_rows,'mvr_context':mvr_context,'feedback_fresh':fresh,'readback_age_seconds':round(age,2),'refresh_in_progress':self.polling,'not_ready_reason':reason,'version':'0.8.0','device':self.context,'context':f'{self.context}:{self.generation}','online':connected and self.online,'demo':not connected,'armed':self.armed.get(),'remote_enabled':self.remote_enabled.get(),'ready':ready,'global_state':aggregate_state(self.snap,self.groups,connected and self.online),'groups':[{'id':g['id'],'name':g['name'],'mode':g['mode'],'state':group_state(self.snap,g) if self.online else 'OFFLINE'} for g in self.groups if connected and (not physical or g['mode']=='pairs')]})
+        self.bridge.publish({'audio_inputs':self.audio_tab.embedded_status() if hasattr(self,'audio_tab') else [],'audio_rx':self.audio_tab.network_status() if hasattr(self,'audio_tab') else [],'mvr_presets':mvr_rows,'mvr_context':mvr_context,'feedback_fresh':fresh,'readback_age_seconds':round(age,2),'refresh_in_progress':self.polling,'not_ready_reason':reason,'version':'0.8.1','device':self.context,'context':f'{self.context}:{self.generation}','online':connected and self.online,'demo':not connected,'armed':self.armed.get(),'remote_enabled':self.remote_enabled.get(),'ready':ready,'global_state':aggregate_state(self.snap,self.groups,connected and self.online),'groups':[{'id':g['id'],'name':g['name'],'mode':g['mode'],'state':group_state(self.snap,g) if self.online else 'OFFLINE'} for g in self.groups if connected and (not physical or g['mode']=='pairs')]})
     def remote_tick(self):
         self.publish()
         for _ in range(16):
@@ -532,7 +532,7 @@ class App(tk.Tk):
         path=filedialog.asksaveasfilename(parent=self,defaultextension='.json',initialfile='Q8-diagnostics.json',filetypes=[('JSON','*.json')])
         if not path:return
         try:
-            with open(path,'w',encoding='utf-8') as f: json.dump({'version':'0.8.0','snapshot':self.snap,'maps':self.maps,'groups':self.groups,'log':self.logbox.get('1.0','end')},f,indent=2)
+            with open(path,'w',encoding='utf-8') as f: json.dump({'version':'0.8.1','snapshot':self.snap,'maps':self.maps,'groups':self.groups,'log':self.logbox.get('1.0','end')},f,indent=2)
             self.log('Diagnostics exported; no authentication token included.')
         except Exception as e:messagebox.showerror('Diagnostics',str(e))
     def close(self):

@@ -1,29 +1,43 @@
-Q8 SWITCH V0.8.0 — OFFLINE DANTE AUDIO DEVELOPMENT LAB
+Q8 SWITCH V0.8.1 — RECEIVED AUDIO STATUS AND REPRODUCIBLE BUILD
 
-QUICK START (no Q8, no Dante network, no extra IP):
-1. Close the older controller and extract this ZIP into a NEW folder.
-2. Double-click START_OFFLINE.cmd. It runs the same Q8 app with its normal startup frame scan disabled. START_Q8.cmd remains the usual launcher with automatic frame discovery. Python 3.10+ with tkinter must already be installed (same as prior source ZIP).
-3. Leave the frame disconnected, SIM WRITES OFF, and COMPANION OFF.
-4. Open Input Audio, enable Offline lab, and click Start simulated audio.
-   Scroll down to see all eight moving meters and the recorded status panel.
-5. Select Moving tone, Quiet tone, Digital silence, Clipping, Packet dropout, or Disconnect. Return to Moving tone to exercise recovery. Disconnect becomes NO PACKETS after the existing meter's one-second timeout; a zero PCM sample with current packets is SILENT, not loss.
-6. Reset peaks clears hold history. Stop ends the simulation. The simulator also stops if you leave Input Audio, close the lab, connect a frame, or arm writes/Companion. Simulation never creates a fake connected frame or adds simulated levels to live Companion feedback.
-7. In Recorded Q8 status, click Available, Source muted, Restored, then Stale. These are stored readbacks, not live Q8 levels. Restored reuses the recorded available snapshot. The initial replay source can show ten channels; the muted snapshot changes both Input 6-1 channels to AUDIO LOST; stale is UNKNOWN. All recorded levels are N/A.
-8. Analyze PCAPNG accepts local Wireshark captures. The lab reads the file and replays supported discovery messages through the actual application parsers, entirely in memory. No packets are sent to your network.
+Start normally with START_Q8.cmd or without frame discovery using START_OFFLINE.cmd.
+Existing backup switching, multiviewer presets, original frame discovery, embedded
+input availability, capture replay and the offline simulator are unchanged.
 
-WHAT IS REAL AND WHAT IS SIMULATED
-- Eight SIM CH rows come from two fictional, automatically discovered standards-based AES67 test streams (L24, 48 kHz, 4 channels each). A generated mDNS PTR and SAP/SDP announcements use the existing app parsers. PCM sine-wave samples are generated, packed as RTP and passed through the SAME existing metering decoder. Peak, RMS, maximum hold, full-scale sample counts and sequence gaps are calculated, not decorative random values. The lab advances in 200ms steps; no physical playback or timing certification is implied.
-- The status fixture is a minimized subset of your actual fresh Q8-Audio-Diagnostics 4.json and Q8-Audio-Diagnostics muted.json (five active inputs, first two channel fields). No IPs, auth, EDID, audio payloads or original full captures are distributed. This replay is not proof of Dante RX.
-- The offline PCAPNG analyzer accepts enhanced-packet blocks with supported Ethernet (including VLAN), raw IPv4 and NULL loopback links, with max 256 MiB file and 16 MiB block. It reports IPv4 UDP observations, recognized Dante DNS-SD PTRs and compatible SAP descriptions. If an explicit-source AES67 SAP/SDP description precedes matching unencrypted RTP L16/L24 48kHz packets, it also computes archived aggregate peak/RMS/clipped samples from matched packets. It does not measure currently live audio; it does not infer formats from arbitrary packets, unicast native Dante or encrypted traffic. Ambiguous flows are excluded; limited to 16 candidate flows and 50,000 matching packet attempts per flow. It is not full Wireshark support or a native Dante decoder.
-- Actual Q8-Dante-Audio.pcapng, inspected offline: 13,880 enhanced packets, 2,010 IPv4 UDP packets; zero recognized IPv4 mDNS (source port 5353) or SAP (destination port 9875 on standard SAP group) packets. No verified PCM is available in that file. This does NOT prove the Q8 does not support Dante or audio meter telemetry.
-- Existing live embedded status, read-only level research, AES67 network discovery/metering and routing display remain. No Dante route writes, new subscriptions, guessed proprietary API endpoints, virtual soundcard integration, or actual Q8 audio measurement added. Native Dante reception and Q8 amplitude telemetry remain to be validated. The optional network section still requires access to the actual audio network when used.
-- The lab is independent of Local Machine (127.0.0.1), which remains available in the existing frame dropdown for the actual PixelFlow simulator. You do not need to click Connect frame to run the lab.
+LIVE AES67 RX (no Q8 needed)
+1. Connect to the permitted audio LAN. Open Input Audio and enable Optional network audio.
+2. Select a compatible advertised multicast AES67 flow or import its SDP, then Monitor selected.
+   Auto-monitor all compatible advertised streams is optional (may include unrelated devices).
+   No native Dante routing or subscriptions are created, and no Dante Virtual Soundcard is required
+   for these compatible multicast receive flows. Native unicast Dante is NOT decoded here.
+3. Each received PCM channel has peak, RMS and hold in dBFS, plus an RX state:
+   SIGNAL = valid PCM, LOW = RMS below -60 dBFS, SILENT = digital zero samples,
+   CLIP = full-scale sample detected (latched 2.5 seconds for Companion),
+   WAITING = no samples yet/currently, NO PACKETS = previously received, but timed out,
+   ERROR = receiver error, STALE = publication/sample status not current.
+   No numeric levels are shown when samples are unavailable. The local bridge expires
+   stale RX feedback even if the GUI stops publishing.
+4. For Companion, install/update the bundled module through the existing setup button.
+   Add Received AES67 peak level and state or Received AES67 channel state feedback.
+   Choose the channel after monitoring a real compatible flow. The existing embedded input
+   and BACKUP/MVR feedback and actions remain. Audio-only feedback never authorizes
+   a backup switch, even if the module indicates the audio connection is working.
+5. Export audio diagnostics locally if needed. This includes received-audio status,
+   not PCM recordings. Do not share private diagnostic files on public GitHub.
 
-VALIDATION
-132 Python tests: 130 passed, one native Windows MVR-engine test skipped, one pre-existing local multicast integration test blocked by Linux environment refusing network-interface enumeration (PermissionError on socket.if_nameindex; reproduced on unmodified V0.7.9). All 12 new offline tests passed, including an actual desktop Tk GUI test, with dummy-display Xorg. Mocked and captured-data tests checked discovery, meter levels, loss, capture parsing and offline guard. 10 Companion tests passed. Existing backup, MVR engine/source, remote bridge, discovery and live audio decoder modules are byte-for-byte unchanged; app edits are version labels and isolated panel wiring.
-- This is a development ZIP, not a newly compiled standalone Windows EXE. BUILD_WINDOWS_EXE.cmd and CI build version updated; Windows build and physical networking have not been tested here. Keep V0.7.9 as rollback. Existing Companion module does not need an update.
-- User data, project/settings formats and saved presets remain unchanged.
-- Previous versions and research steps: see README_V079.txt and README_V078.txt.
+Tests cover 32 distinct channel identities with decoded test PCM, not physical throughput.
+Live network operation, DVS/WDM/ASIO, native Dante unicast and direct Q8 audio level
+retrieval still require validation; Q8 carrier availability is not a level measurement.
+The offline lab is never included in received-audio Companion feedback.
 
-NEXT HARDWARE-FREE DEVELOPMENT
-A genuine PCM source using a licensed Dante-compatible virtual audio device can be developed separately when available; native Dante packet-level discovery is not proof of sample access. When Q8 hardware is available again, the prior V0.7.9 high/low nonzero-level research capture can establish whether the Q8 offers direct meter telemetry.
+BUILD
+GitHub Actions is configured to rebuild the private MVR bridge from Go source,
+install exact Companion dependencies via npm ci, run Go/Node/Python tests, build
+a standalone Windows x64 EXE, smoke-launch it with startup discovery disabled,
+and upload the executable and SHA256 checksum. The EXE is not code-signed.
+The development branch does not replace the V0.8.0 main baseline.
+Windows runner validation is required before declaring the new EXE ready.
+Build machine: Windows, Python 3.12, Go 1.24+, Node 22.20+ (or supported Node 26),
+and normal package registry access. Run BUILD_WINDOWS_EXE.cmd.
+End users of the generated EXE do not need these development tools.
+Previous release details: README_V080.txt.

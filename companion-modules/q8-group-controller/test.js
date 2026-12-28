@@ -28,3 +28,26 @@ test('embedded feedback options register without adding any switch actions',()=>
  Module._load=function(name,...args){if(name==='@companion-module/base')return {InstanceBase:Base,InstanceStatus:{Ok:'ok',ConnectionFailure:'fail',Connecting:'connecting'}};return old.call(this,name,...args)};let Type;try{delete require.cache[require.resolve('./main')];Type=require('./main')}finally{Module._load=old}
  const m=new Type();const id='1280:0';m.apply({...snapshot,audio_inputs:[{id,name:'Playback',channel:0,status:'AUDIO_LOST'}]});assert(m.presets.all_main);assert.equal(m.feedbacks.audio_live.options[0].choices[0].id,id);assert.equal(m.feedbacks.audio_state.callback({options:{input:id,state:'AUDIO_LOST'}}),true);assert.equal(m.feedbacks.audio_live.callback({options:{input:id}}).bgcolor,0xc8343f);assert(!Object.keys(m.actions).some(k=>k.startsWith('audio')));m.apply(null);assert.equal(m.feedbacks.audio_state.callback({options:{input:id,state:'AUDIO_LOST'}}),false)
 })
+
+test('AES67 RX feedback is independent of Q8, validates provenance and never fakes silence',()=>{
+ const {rxState,rxStyle}=require('./logic');const id='rx-'+'a'.repeat(24)
+ const row={id,name:'Test stream',label:'CH 1',channel:1,source:'aes67_pcm',fresh:true,sample_valid:true,status:'SIGNAL',peak_dbfs:-12.3}
+ const s={online:false,feedback_fresh:false,ready:false,audio_rx:[row]}
+ assert.equal(rxState(s,id),'SIGNAL');assert.match(rxStyle(s,id).text,/-12.3 dBFS/)
+ assert.equal(rxStyle(s,id).bgcolor,0x168344)
+ for(const [patch,want] of [[{fresh:false},'STALE'],[{source:'simulation'},'UNKNOWN'],[{sample_valid:false},'UNKNOWN'],[{status:'SILENT',peak_dbfs:null},'SILENT'],[{status:'NO_PACKETS',sample_valid:false},'NO_PACKETS'],[{status:'CLIP'},'CLIP']])assert.equal(rxState({...s,audio_rx:[{...row,...patch}]},id),want)
+ assert.equal(rxState(null,id),'UNKNOWN')
+ assert(!rxStyle({...s,audio_rx:[{...row,fresh:false}]},id).text.includes('dBFS'))
+ assert.equal(rxStyle({...s,audio_rx:[{...row,status:'CLIP'}]},id).bgcolor,0xc8343f)
+})
+
+test('RX feedback registers without adding switching actions or changing existing presets',()=>{
+ const Module=require('node:module'),old=Module._load;class Base{setActionDefinitions(x){this.actions=x}setFeedbackDefinitions(x){this.feedbacks=x}setPresetDefinitions(s,x){this.presets=x}setVariableDefinitions(){}setVariableValues(){}checkFeedbacks(){}updateStatus(){}log(){}}
+ Module._load=function(name,...args){if(name==='@companion-module/base')return {InstanceBase:Base,InstanceStatus:{Ok:'ok',ConnectionFailure:'fail',Connecting:'connecting'}};return old.call(this,name,...args)};let Type;try{delete require.cache[require.resolve('./main')];Type=require('./main')}finally{Module._load=old}
+ const m=new Type();const id='rx-'+'1'.repeat(24);const r={id,name:'RX 1',label:'CH 1',source:'aes67_pcm',channel:1,status:'CLIP',sample_valid:true,fresh:true,peak_dbfs:0}
+ m.apply({online:false,feedback_fresh:false,ready:false,groups:[],audio_rx:[r]})
+ assert(m.presets.all_main);assert.equal(m.feedbacks.rx_live.options[0].choices[0].id,id)
+ assert.equal(m.feedbacks.rx_state.callback({options:{rx:id,state:'CLIP'}}),true)
+ assert(!Object.keys(m.actions).some(k=>k.startsWith('rx')))
+ m.apply(null);assert.equal(m.feedbacks.rx_state.callback({options:{rx:id,state:'CLIP'}}),false)
+})

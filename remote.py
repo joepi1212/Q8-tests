@@ -1,5 +1,5 @@
 """Loopback-only Companion HTTP bridge. No Tk access from HTTP threads."""
-import json, secrets, threading, queue, hmac, uuid, re
+import json, secrets, threading, queue, hmac, uuid, re, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
@@ -8,9 +8,9 @@ def companion_header(token):
 
 class Bridge:
     def __init__(self,port=8765,token=None):
-        self.token=token or secrets.token_urlsafe(24); self.queue=queue.Queue(maxsize=16); self.lock=threading.Lock(); self.status={}; self.jobs={}; self.server=None; self.port=port; self.events=queue.Queue(maxsize=128)
+        self.token=token or secrets.token_urlsafe(24); self.queue=queue.Queue(maxsize=16); self.lock=threading.Lock(); self.status={}; self.status_at=0.; self.jobs={}; self.server=None; self.port=port; self.events=queue.Queue(maxsize=128)
     def publish(self,status):
-        with self.lock:self.status=status
+        with self.lock:self.status=status;self.status_at=time.monotonic()
     def complete(self,jid,state,detail=''):
         if jid:
             with self.lock:
@@ -38,7 +38,13 @@ class Bridge:
                 p=urlsplit(self.path).path
                 if not self.authorized():return self.reply(401,{'error':'Bearer token required'})
                 with b.lock:
-                    if p=='/api/v1/status': data=b.status; code=200
+                    if p=='/api/v1/status':
+                        data=b.status; code=200
+                        # A hung GUI must never leave received level feedback looking live.
+                        if data.get('audio_rx') and time.monotonic()-b.status_at>1.25:
+                            data={**data,'audio_rx':[{**row,'fresh':False,'sample_valid':False,
+                                'status':'STALE','peak_dbfs':None,'rms_dbfs':None,'hold_dbfs':None,
+                                'full_scale_samples':0} for row in data['audio_rx']]}
                     elif p.startswith('/api/v1/groups/') and p.endswith('/status'):
                         gid=p.split('/')[-2]
                         group=next((g for g in b.status.get('groups',[]) if g['id']==gid),None)
