@@ -1,0 +1,14 @@
+{
+  "name": "q8-group-controller",
+  "version": "0.5.4",
+  "private": true,
+  "description": "Local Q8 Group Controller feedback bridge",
+  "main": "main.js",
+  "license": "MIT",
+  "dependencies": {
+    "@companion-module/base": "2.2.0"
+  },
+  "scripts": {
+    "test": "node --test test.js"
+  }
+}
