@@ -8,6 +8,7 @@ from tkinter import ttk, filedialog
 
 from offline_audio import OfflineAudioLab, RecordedStatus, MODES, channel_state
 from capture_replay import scan_capture
+from aes67_packet_tab import PacketLabWindow
 
 BG='#171a25'; PANEL='#252a39'; TEXT='#f4f5fb'; MUTED='#a2acc4'; AMBER='#e5b34c'
 COLORS={'SIGNAL':'#37c983','SILENT':MUTED,'CLIP':'#ff7777','NO PACKETS':'#ff7777','WAITING':AMBER,
@@ -17,7 +18,7 @@ class OfflineAudioPanel(tk.Frame):
     def __init__(self,parent,app):
         super().__init__(parent,bg=PANEL,padx=12,pady=10)
         self.app=app; self.engine=None; self.recording=None; self.rows=[]; self.result_queue=queue.Queue()
-        self.closed=False
+        self.closed=False; self.packet_window=None
         self.visible=tk.BooleanVar(value=False)
         self.mode=tk.StringVar(value=MODES[0])
         self.info=tk.StringVar(value='Offline: no live device, audio routing or network traffic.')
@@ -31,6 +32,7 @@ class OfflineAudioPanel(tk.Frame):
         self.stop_button=ttk.Button(controls,text='Stop',command=self.stop,state='disabled');self.stop_button.pack(side='left',padx=5)
         ttk.Button(controls,text='Reset peaks',command=self.reset_peaks).pack(side='left',padx=5)
         ttk.Combobox(controls,values=MODES,textvariable=self.mode,state='readonly',width=16).pack(side='right')
+        ttk.Button(self.body,text='32-channel local packet test…',command=self.open_packet_lab).pack(anchor='w',pady=(2,5))
         self.discovery=tk.StringVar(value='No simulated devices discovered.')
         tk.Label(self.body,textvariable=self.discovery,bg=PANEL,fg=AMBER,wraplength=680,justify='left').pack(anchor='w',pady=(2,7))
         self.meters=tk.Frame(self.body,bg=PANEL);self.meters.pack(fill='x');self.meters.columnconfigure(1,weight=1)
@@ -72,15 +74,24 @@ class OfflineAudioPanel(tk.Frame):
         if not self.offline_allowed():
             self.info.set('Offline lab requires no connected frame, writes OFF and Companion OFF.')
             return
+        if getattr(self,'packet_window',None):self.packet_window.close();self.packet_window=None
         self.engine=OfflineAudioLab()
         self.info.set('SIMULATION ONLY • generated PCM • not a Q8 or live Dante signal')
         self.discovery.set(f'{len(self.engine.devices)} simulated device • {len(self.engine.streams)} discovered AES67 test flows • 8 channels • 48 kHz / 24-bit')
         self.start_button.configure(state='disabled');self.stop_button.configure(state='normal')
 
+    def open_packet_lab(self):
+        if not self.offline_allowed():
+            self.info.set('Packet test requires no frame, writes OFF and Companion OFF.')
+            return
+        self.stop()
+        self.packet_window=PacketLabWindow(self)
+
     def reset_peaks(self):
         if self.engine:self.engine.reset_peaks()
 
     def stop(self):
+        if getattr(self,'packet_window',None):self.packet_window.close();self.packet_window=None
         self.engine=None
         self.start_button.configure(state='normal');self.stop_button.configure(state='disabled')
         self.info.set('Offline: no live device, audio routing or network traffic.')
@@ -143,6 +154,12 @@ class OfflineAudioPanel(tk.Frame):
                 self.capture_info.set(f"{name} • {report['packets']:,} packets • {report['udp_ipv4']:,} IPv4 UDP • "
                   f"{len(report['dante_services'])} Dante service advertisements • {len(report['aes67_announcements'])} compatible AES67 announcements. "
                   +report['meter_status']+('\n'+'\n'.join(details) if details else ''))
+        window=getattr(self,'packet_window',None)
+        if window:
+            if window.closed:self.packet_window=None
+            elif not self.offline_allowed() or not self.visible.get() or not self.winfo_ismapped():
+                window.close();self.packet_window=None
+            else:window.poll()
         if self.engine is None:return
         if not self.offline_allowed() or not self.visible.get() or not self.winfo_ismapped():
             self.stop();return
@@ -157,3 +174,4 @@ class OfflineAudioPanel(tk.Frame):
 
     def shutdown(self):
         self.closed=True;self.engine=None
+        if self.packet_window:self.packet_window.close();self.packet_window=None

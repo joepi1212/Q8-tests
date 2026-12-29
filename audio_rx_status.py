@@ -72,7 +72,7 @@ class RxStatus:
             label = str(names[i]).strip()[:60] if names and i < len(names) else ''
             rows.append({'id':channel_id(self.stream,i), 'name':self.stream.name[:100],
                          'channel':i+1, 'label':label or f'CH {i+1}',
-                         'source':'aes67_pcm', 'status':status, 'fresh':fresh, 'sample_valid':bool(valid),
+                         'source':'aes67_test_pcm' if self.stream.lab_only else 'aes67_pcm', 'status':status, 'fresh':fresh, 'sample_valid':bool(valid),
                          'peak_dbfs':peak, 'rms_dbfs':rms, 'hold_dbfs':hold,
                          'full_scale_samples':full_scale, 'packets':self.packets,
                          'sequence_gaps':self.gaps, 'rejected_packets':self.rejected})

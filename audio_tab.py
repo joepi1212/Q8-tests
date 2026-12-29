@@ -92,7 +92,7 @@ class AudioTab(tk.Frame):
     def network_status(self):
         # Only the actual receive bank may contribute; the offline lab is separate.
         now=time.monotonic()
-        return [row for p in self.panels.values() for row in p['telemetry'].snapshot(now,[n.get() for n in p['names']])]
+        return [row for p in self.panels.values() if not p['meter'].stream.lab_only for row in p['telemetry'].snapshot(now,[n.get() for n in p['names']])]
     def reset_network_peaks(self,key):
         p=self.panels.get(key)
         if p:
@@ -122,7 +122,7 @@ class AudioTab(tk.Frame):
         if not path:return
         try:
             snap=self.fresh_snapshot();found,scanned,errors,last=self.dante.snapshot() if self.dante else ([],[],{},None)
-            report={'version':'0.8.1','frame_connected':bool(self.frame_host()),'fresh_readback':snap is not None,'control_adapter':route_address(self.frame_host()),'adapter_addresses':list(self.network),'native_services':[asdict(s) for s in found],'native_scanned':scanned,'native_errors':errors,'native_scan_completed':last is not None,'aes67_announced':sum(c[3]=='Announced' for c in self.choices),'monitored_streams':len(self.panels),'audio':q8_audio_report(snap),'embedded_status':self.embedded_status(),'received_audio':self.network_status()}
+            report={'version':'0.8.2','frame_connected':bool(self.frame_host()),'fresh_readback':snap is not None,'control_adapter':route_address(self.frame_host()),'adapter_addresses':list(self.network),'native_services':[asdict(s) for s in found],'native_scanned':scanned,'native_errors':errors,'native_scan_completed':last is not None,'aes67_announced':sum(c[3]=='Announced' for c in self.choices),'monitored_streams':len(self.panels),'audio':q8_audio_report(snap),'embedded_status':self.embedded_status(),'received_audio':self.network_status()}
             with open(path,'w',encoding='utf-8') as f:json.dump(report,f,indent=2)
             messagebox.showinfo('Audio diagnostics','Saved. Contains local IPs and channel/device names, but no authentication or audio samples.',parent=self)
         except Exception as e:messagebox.showerror('Audio diagnostics',str(e),parent=self)

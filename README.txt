@@ -1,4 +1,8 @@
-Q8 SWITCH V0.8.1 — RECEIVED AUDIO STATUS AND REPRODUCIBLE BUILD
+Q8 SWITCH V0.8.2 — LOCAL AES67 PACKET LAB
+
+NEW: See README_V082.txt for 32 real UDP loopback test channels, automatic
+flow discovery and packet loss / silence / clip / disconnect scenarios.
+The ordinary V0.8.1 live audio monitor and Companion controls are preserved.
 
 Start normally with START_Q8.cmd or without frame discovery using START_OFFLINE.cmd.
 Existing backup switching, multiviewer presets, original frame discovery, embedded

@@ -78,10 +78,13 @@ class PortReceiver:
     def close(self):self.stop.set();self.thread.join(.4);self.sock.close()
 
 class MonitorBank:
-    def __init__(self):self.ports={};self.flows={};self.interface=None
+    def __init__(self, *, lab_only=False):self.ports={};self.flows={};self.interface=None;self.lab_only=lab_only
     def add(self,s,interface,index=0):
         ip=ipaddress.IPv4Address(interface)
-        if ip.is_unspecified or ip.is_multicast or ip.is_loopback or ip.is_reserved:raise ValueError('Enter Dante adapter IPv4 address.')
+        if s.lab_only!=self.lab_only:raise ValueError('Test and live streams cannot share a monitor bank.')
+        if self.lab_only:
+            if str(ip)!='127.0.0.1':raise ValueError('Packet lab can only join loopback.')
+        elif ip.is_unspecified or ip.is_multicast or ip.is_loopback or ip.is_reserved:raise ValueError('Enter Dante adapter IPv4 address.')
         interface=str(ip);key=(s.group,s.port)
         if key in self.flows:raise ValueError('Stream already monitored.')
         if len(self.flows)>=16 or sum(m.stream.channels for m in self.flows.values())+s.channels>64:raise ValueError('Monitor limit: 16 flows / 64 channels.')
