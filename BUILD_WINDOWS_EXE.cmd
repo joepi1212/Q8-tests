@@ -19,7 +19,7 @@ if errorlevel 1 (popd & goto fail)
 popd
 %PY% -m venv .buildenv
 if errorlevel 1 goto fail
-.buildenv\Scripts\python.exe -m pip install pyinstaller==6.12.0
+.buildenv\Scripts\python.exe -m pip install pyinstaller==6.22.3
 if errorlevel 1 goto fail
 set "Q8_DISABLE_AUTO_DISCOVERY=1"
 .buildenv\Scripts\python.exe -m unittest discover -v
