@@ -1,0 +1,28 @@
+{
+  "id": "q8-group-controller",
+  "name": "Q8 Group Controller",
+  "shortname": "q8group",
+  "description": "Independent local controller for grouped Q8 backup switching",
+  "manufacturer": "Independent",
+  "products": [
+    "Q8 Group Controller"
+  ],
+  "keywords": [
+    "pixelhue",
+    "backup",
+    "switcher"
+  ],
+  "version": "0.5.4",
+  "license": "MIT",
+  "maintainers": [],
+  "legacyIds": [],
+  "runtime": {
+    "type": "node26",
+    "api": "nodejs-ipc",
+    "apiVersion": "2.2.0",
+    "entrypoint": "../main.js"
+  },
+  "type": "connection",
+  "repository": "file:./",
+  "bugs": ""
+}
