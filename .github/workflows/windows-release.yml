@@ -1,0 +1,47 @@
+name: Q8 Windows regression and build
+on:
+  workflow_dispatch:
+  push:
+    branches: [q8-v080-recovery]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      Q8_DISABLE_AUTO_DISCOVERY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Companion regression
+        working-directory: companion-modules/q8-group-controller
+        run: node --test test.js
+      - name: Python regression
+        run: python -m unittest discover -v
+      - name: Build standalone executable
+        shell: cmd
+        run: BUILD_WINDOWS_EXE.cmd
+      - name: Offline executable smoke test
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath .\dist\Q8_Switch_v0.8.0.exe -PassThru
+          try {
+            Start-Sleep -Seconds 8
+            if ($p.HasExited) { throw "Executable exited early ($($p.ExitCode))" }
+            if ($p.MainWindowHandle -eq 0) { $p.Refresh(); if ($p.MainWindowHandle -eq 0) { throw "No application window" } }
+          } finally {
+            if (!$p.HasExited) { Stop-Process -Id $p.Id -Force }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Q8-Switch-Windows-x64
+          path: dist/Q8_Switch_v0.8.0.exe
+          if-no-files-found: error
