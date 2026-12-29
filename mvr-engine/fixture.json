@@ -1,0 +1,4825 @@
+[
+  {
+    "layerId": 268476416,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 0
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 0,
+        "connectorType": 6,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 0
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 8,
+      "y": 720
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 1-1",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "HDMI 2.0  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268476417,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 1
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 1,
+        "connectorType": 6,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 1
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 326,
+      "y": 720
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 1-2",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "HDMI 2.0  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268476418,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 2
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 2,
+        "connectorType": 6,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 2
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 644,
+      "y": 720
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 1-3",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "HDMI 2.0  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268476419,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 3
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 3,
+        "connectorType": 6,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 3
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 962,
+      "y": 720
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 1-4",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "HDMI 2.0  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268476420,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 4
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 4,
+        "connectorType": 8,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 4
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 1280,
+      "y": 720
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 1-5",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "DP 1.2  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268476421,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 5
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 5,
+        "connectorType": 8,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 5
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 1598,
+      "y": 720
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 1-6",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "DP 1.2  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268476422,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 6
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 6,
+        "connectorType": 8,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 6
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 8,
+      "y": 898
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 1-7",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "DP 1.2  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268476423,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 7
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 7,
+        "connectorType": 8,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 7
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 326,
+      "y": 898
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 1-8",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "DP 1.2  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268476424,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 8
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 256,
+        "connectorType": 6,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 256
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 644,
+      "y": 898
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 2-1",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "HDMI 2.0  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268476425,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 9
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 257,
+        "connectorType": 6,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 257
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 962,
+      "y": 898
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 2-2",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "HDMI 2.0  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268476426,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 10
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 258,
+        "connectorType": 6,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 258
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 1280,
+      "y": 898
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 2-3",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "HDMI 2.0  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268476427,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4096,
+      "attachScreenType": 0,
+      "id": 11
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 259,
+        "connectorType": 6,
+        "sourceName": "",
+        "connectCapacityNum": 2
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 259
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 314,
+      "height": 174,
+      "x": 1598,
+      "y": 898
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 5,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 2-4",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "HDMI 2.0  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": []
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  },
+  {
+    "layerId": 268541952,
+    "layerIdObj": {
+      "type": 8,
+      "sceneType": 2,
+      "attachScreenId": 4097,
+      "attachScreenType": 0,
+      "id": 0
+    },
+    "zorder": 0,
+    "serial": 0,
+    "enable": 1,
+    "general": {
+      "isMonochrome": 0,
+      "isInverse": 0,
+      "flipType": 0,
+      "name": "",
+      "isBackground": 0,
+      "isFreeze": 0,
+      "capacity": 0,
+      "resource": 0
+    },
+    "source": {
+      "general": {
+        "sourceType": 2,
+        "sourceId": 1025,
+        "connectorType": 0,
+        "sourceName": "",
+        "connectCapacityNum": 0
+      },
+      "primary": {
+        "sourceType": 2,
+        "sourceId": 1025
+      },
+      "colorInfo": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0
+      }
+    },
+    "testColor": {
+      "enable": 0,
+      "R": 0,
+      "G": 0,
+      "B": 0,
+      "coefficient": 0
+    },
+    "selected": 0,
+    "isLock": 0,
+    "window": {
+      "width": 942,
+      "height": 530,
+      "x": 12,
+      "y": 8
+    },
+    "customWindow": {
+      "width": 0,
+      "height": 0,
+      "x": 0,
+      "y": 0
+    },
+    "scale": {
+      "mode": 0
+    },
+    "aspectRatio": {
+      "aspectRatio": 8,
+      "locked": 1
+    },
+    "mask": {
+      "enable": 0,
+      "left": 0,
+      "leftRatio": 0,
+      "right": 0,
+      "rightRatio": 0,
+      "top": 0,
+      "topRatio": 0,
+      "buttom": 0,
+      "buttomRatio": 0
+    },
+    "shadow": {
+      "general": {
+        "enable": 0,
+        "feather": 0
+      },
+      "window": {
+        "width": 0,
+        "height": 0,
+        "x": 0,
+        "y": 0
+      },
+      "color": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "coefficient": 0,
+        "opacity": 0
+      }
+    },
+    "border": {
+      "enable": 1,
+      "type": 1,
+      "size": {
+        "hWidth": 2,
+        "vWidth": 2
+      },
+      "color": {
+        "R": 26,
+        "G": 145,
+        "B": 250,
+        "coefficient": 0,
+        "opacity": 100
+      }
+    },
+    "crop": {
+      "enable": 0,
+      "widthRatio": 0,
+      "heightRatio": 0,
+      "xRatio": 0,
+      "yRatio": 0
+    },
+    "cutout": {
+      "cursor": {
+        "enable": 0,
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "enable": 0,
+      "type": 0,
+      "brightness": {
+        "threshold": 0,
+        "gain": 0,
+        "foregroundColor": {
+          "enable": 0,
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "keyInverse": 0,
+        "keySource": {
+          "followInput": 0,
+          "sourceType": 0,
+          "sourceId": 0,
+          "InterfaceIndex": {}
+        }
+      },
+      "hue": {
+        "hueClip": 0,
+        "hueRamp": 0,
+        "saturationClip": 0,
+        "saturationGain": 0,
+        "spill": 0,
+        "shadow": 0,
+        "highLigh": 0,
+        "edgeSmooth": 0,
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "pos": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "intelligence": {
+        "pos": {
+          "x": 0,
+          "y": 0
+        },
+        "color": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        },
+        "mattingStrength": 0,
+        "gainAdjust": 0
+      }
+    },
+    "fillId": 0,
+    "cutId": 0,
+    "cutFill": {
+      "enable": 0,
+      "curve": {
+        "start": {
+          "x": 0,
+          "y": 0
+        },
+        "end": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "relative": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      }
+    },
+    "imageQuality": {
+      "contrast": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "brightness": {
+        "R": 100,
+        "G": 100,
+        "B": 100,
+        "coefficient": 100
+      },
+      "hue": 0,
+      "saturation": 100,
+      "gamma": 0,
+      "gammaScale": 0,
+      "imageQualityMode": 0,
+      "eyeCare": 0,
+      "shadow": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "highLight": {
+        "R": 0,
+        "G": 0,
+        "B": 0,
+        "W": 0
+      },
+      "colorTemperature": {
+        "mode": 0,
+        "quickAdjust": {
+          "value": 0
+        },
+        "advanceAdjust": {
+          "R": 0,
+          "G": 0,
+          "B": 0,
+          "coefficient": 0
+        }
+      },
+      "isMonochrome": 0,
+      "isInverse": 0
+    },
+    "opacity": 100,
+    "qualityEnhance": {
+      "enable": 0,
+      "mode": 0,
+      "level": 0
+    },
+    "keyFrame": {
+      "enable": 0,
+      "speedType": 0,
+      "startTime": 0,
+      "animationTime": 0
+    },
+    "UMD": [
+      {
+        "area": 2,
+        "enable": 1,
+        "type": 1,
+        "name": "Input 5-2",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 8,
+        "enable": 1,
+        "type": 6,
+        "name": "HDMI 2.0  3840x2160@60Hz",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      },
+      {
+        "area": 5,
+        "enable": 1,
+        "type": 56,
+        "name": "",
+        "color": {
+          "foregroundColor": {
+            "R": 255,
+            "G": 255,
+            "B": 255,
+            "coefficient": 0,
+            "opacity": 100
+          },
+          "backgroundColor": {
+            "R": 0,
+            "G": 0,
+            "B": 0,
+            "coefficient": 0,
+            "opacity": 100
+          }
+        }
+      }
+    ],
+    "audio": {
+      "enable": 0,
+      "volume": 0,
+      "isMute": 0
+    },
+    "osd": {
+      "osdType": 0,
+      "preset": {
+        "id": 0,
+        "isUsed": 0,
+        "name": ""
+      },
+      "osdInfo": {
+        "text": {
+          "components": null
+        },
+        "picture": {
+          "componentId": "",
+          "pictureId": 0,
+          "opacity": 0,
+          "position": {
+            "width": 0,
+            "height": 0,
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    },
+    "threeD": {
+      "enable": 0
+    },
+    "screenMode": 0
+  }
+]

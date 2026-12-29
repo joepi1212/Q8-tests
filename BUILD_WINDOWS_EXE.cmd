@@ -8,7 +8,11 @@ if not exist mvr-engine.exe goto fail
 where npm.cmd >nul 2>nul
 if errorlevel 1 goto fail
 pushd companion-modules\q8-group-controller
-call npm.cmd install --omit=dev --ignore-scripts --no-audit --no-fund
+if exist package-lock.json (
+  call npm.cmd ci --omit=dev --ignore-scripts --no-audit --no-fund
+) else (
+  call npm.cmd install --omit=dev --ignore-scripts --no-audit --no-fund
+)
 if errorlevel 1 (popd & goto fail)
 call npm.cmd test
 if errorlevel 1 (popd & goto fail)
