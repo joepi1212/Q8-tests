@@ -1,0 +1,36 @@
+name: Q8 Windows CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  controller:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      Q8_DISABLE_AUTO_DISCOVERY: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run controller tests
+        run: python -m unittest discover -v
+
+  companion:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: companion-modules/q8-group-controller
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.x'
+          cache: npm
+          cache-dependency-path: companion-modules/q8-group-controller/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm test

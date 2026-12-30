@@ -1,10 +1,9 @@
 """Bounded operator-triggered telemetry experiment; no meter inference or stream subscription."""
 from datetime import datetime, timezone
-import re
 from urllib.parse import urlencode
 from q8_core import BASE, INPUTS
 from embedded_audio import connector, identity, label, VIDEO_STATES
-from matrix_probe import SENSITIVE
+from diagnostic_redaction import redact
 
 STREAM_LIST=BASE+'/interface/stream-list'
 STREAM=BASE+'/interface/stream'
@@ -18,18 +17,7 @@ def candidates(snapshot):
             rows.append((i,label(x)))
     return sorted(set(rows),key=lambda r:(r[0]!=1280,r[1].casefold(),r[0]))
 
-def clean(value):
-    # Export metadata only. Strip credentials, connection URLs and opaque strings.
-    if isinstance(value,dict):
-        result={}
-        for k,v in value.items():
-            n=re.sub(r'[^a-z0-9]','',k.lower())
-            if n in SENSITIVE or any(x in n for x in ('token','password','credential','secret','authorization','cookie','url','uri','serial','apikey','privatekey')):continue
-            result[k]=clean(v)
-        return result
-    if isinstance(value,list):return [clean(v) for v in value]
-    if isinstance(value,str) and (len(value)>256 or '://' in value or re.search(r'(?i)bearer\s|[?&](?:token|key|password)=',value)):return '[redacted]'
-    return value
+clean = redact  # Backwards-compatible probe API.
 
 def collect(device,interface_id):
     if type(interface_id) is not int or not 0<=interface_id<=65535:raise ValueError('Invalid interface ID')
@@ -42,9 +30,9 @@ def collect(device,interface_id):
                 if row is None:raise ValueError('Selected input not found')
                 # Retain unknown numeric fields too; do not export the rest of the frame inventory.
                 value=row
-            report['responses'][key]=clean(value)
+            report['responses'][key]=value
         except Exception as e:report['errors'][key]={'type':type(e).__name__,'http_status':getattr(e,'code',None)}
-    return report
+    return redact(report, device=device)
 
 def numeric_changes(before,after,path=''):
     if isinstance(before,dict) and isinstance(after,dict):
@@ -55,6 +43,7 @@ def numeric_changes(before,after,path=''):
         yield {'path':path,'high':before,'low':after}
 
 def compare(high,low):
+    high, low = redact(high), redact(low)
     if high['interface_id']!=low['interface_id']:raise ValueError('Different inputs')
     def carrier(r):
         x=r['responses'].get('input',{});a=x.get('audio',{});return [x.get('state'),a.get('actualChannelNum'),a.get('sampling'),a.get('enable'),a.get('isAudioSource')]

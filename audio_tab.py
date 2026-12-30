@@ -1,7 +1,8 @@
 """Read-only AES67 discovery and independent, actual-sample meter banks."""
 import tkinter as tk
+from diagnostic_redaction import write_diagnostic
 from tkinter import ttk, filedialog, messagebox
-import math,time,json,threading,queue
+import math,time,threading,queue
 from matrix_probe import collect
 from dataclasses import asdict
 from dante_discovery import DanteDiscovery
@@ -10,6 +11,7 @@ from audio_discovery import Discovery,parse_sap
 from audio_network import adapters,choose_adapter,route_address
 from audio_multiflow import MonitorBank
 from audio_meter import parse_sdp
+from audio_rx_status import RxStatus
 from audio_inventory import inventory
 from embedded_tab import EmbeddedPanel
 from level_probe_tab import LevelProbePanel
@@ -88,6 +90,15 @@ class AudioTab(tk.Frame):
             if self.dante:self.dante.close();self.dante=None
             self.legacy.pack_forget()
     def embedded_status(self):return self.embedded.status()
+    def network_status(self):
+        # Only the actual receive bank may contribute; the offline lab is separate.
+        now=time.monotonic()
+        return [row for p in self.panels.values() if not p['meter'].stream.lab_only for row in p['telemetry'].snapshot(now,[n.get() for n in p['names']])]
+    def reset_network_peaks(self,key):
+        p=self.panels.get(key)
+        if p:
+            p['meter'].reset_hold();p['telemetry'].reset_peaks()
+
     def fresh_snapshot(self):
         d=getattr(self.app,'device',None)
         return getattr(self.app,'snap',{}) if d and getattr(self.app,'online',False) and time.monotonic()-getattr(self.app,'last_readback',0)<15 else None
@@ -112,9 +123,9 @@ class AudioTab(tk.Frame):
         if not path:return
         try:
             snap=self.fresh_snapshot();found,scanned,errors,last=self.dante.snapshot() if self.dante else ([],[],{},None)
-            report={'version':'0.8.0','frame_connected':bool(self.frame_host()),'fresh_readback':snap is not None,'control_adapter':route_address(self.frame_host()),'adapter_addresses':list(self.network),'native_services':[asdict(s) for s in found],'native_scanned':scanned,'native_errors':errors,'native_scan_completed':last is not None,'aes67_announced':sum(c[3]=='Announced' for c in self.choices),'monitored_streams':len(self.panels),'audio':q8_audio_report(snap),'embedded_status':self.embedded_status()}
-            with open(path,'w',encoding='utf-8') as f:json.dump(report,f,indent=2)
-            messagebox.showinfo('Audio diagnostics','Saved. Contains local IPs and channel/device names, but no authentication or audio samples.',parent=self)
+            report={'version':'0.8.3','frame_connected':bool(self.frame_host()),'fresh_readback':snap is not None,'control_adapter':route_address(self.frame_host()),'adapter_addresses':list(self.network),'native_services':[asdict(s) for s in found],'native_scanned':scanned,'native_errors':errors,'native_scan_completed':last is not None,'aes67_announced':sum(c[3]=='Announced' for c in self.choices),'monitored_streams':len(self.panels),'audio':q8_audio_report(snap),'embedded_status':self.embedded_status(),'received_audio':self.network_status()}
+            write_diagnostic(path, report, self.app)
+            messagebox.showinfo('Audio diagnostics','Filtered report saved. Review local IPs and channel/device names before sharing.',parent=self)
         except Exception as e:messagebox.showerror('Audio diagnostics',str(e),parent=self)
     def export_matrix_probe(self):
         device=getattr(self.app,'device',None)
@@ -139,7 +150,7 @@ class AudioTab(tk.Frame):
         if device is not getattr(self.app,'device',None):self.probe_status.set('Frame changed; probe discarded.');return
         if error:self.probe_status.set('Probe failed: '+error);return
         try:
-            with open(path,'w',encoding='utf-8') as f:json.dump(result,f,indent=2)
+            write_diagnostic(path, result, self.app)
             self.probe_status.set(f"Saved • {len(result['responses'])}/2 responses • {len(result['errors'])} errors. Upload JSON for analysis.")
         except OSError:self.probe_status.set('Could not save probe file.')
     def load_sdp(self):
@@ -203,14 +214,14 @@ class AudioTab(tk.Frame):
     def make_panel(self,key,m,ip,hint):
         self.empty.pack_forget();s=m.stream;f=tk.Frame(self.body,bg=PANEL,padx=12,pady=8);f.pack(fill='x',pady=(0,8));f.columnconfigure(1,weight=1)
         title=tk.Label(f,text=s.name,bg=PANEL,fg=TEXT,font=('Segoe UI',13,'bold'));title.grid(row=0,column=0,columnspan=2,sticky='w')
-        ttk.Button(f,text='Reset peaks',command=m.reset_hold).grid(row=0,column=2,sticky='e');ttk.Button(f,text='Stop',command=lambda:self.remove(key)).grid(row=0,column=3,sticky='e')
+        ttk.Button(f,text='Reset peaks',command=lambda:self.reset_network_peaks(key)).grid(row=0,column=2,sticky='e');ttk.Button(f,text='Stop',command=lambda:self.remove(key)).grid(row=0,column=3,sticky='e')
         status=tk.StringVar(value='WAITING FOR RTP');tk.Label(f,textvariable=status,bg=PANEL,fg='#a4c9ff',wraplength=620,justify='left').grid(row=1,column=0,columnspan=4,sticky='w')
-        for c,t in enumerate(['Channel','Peak meter −60 to 0 dBFS','Peak / RMS / Hold','FS samples']):tk.Label(f,text=t,bg=PANEL,fg=MUTED,font=('Segoe UI',9)).grid(row=2,column=c,sticky='w',padx=4,pady=4)
+        for c,t in enumerate(['Channel','Peak meter −60 to 0 dBFS','Peak / RMS / Hold','RX state']):tk.Label(f,text=t,bg=PANEL,fg=MUTED,font=('Segoe UI',9)).grid(row=2,column=c,sticky='w',padx=4,pady=4)
         rows=[];names=[]
         for i in range(s.channels):
             name=tk.StringVar(value=f'CH {i+1}');names.append(name);ttk.Entry(f,textvariable=name,width=14).grid(row=i+3,column=0,sticky='ew',padx=4,pady=4)
-            cv=tk.Canvas(f,bg=PANEL,height=20,width=180,highlightthickness=0);cv.grid(row=i+3,column=1,sticky='ew',padx=4,pady=4);val=tk.StringVar(value='— / — / —');clip=tk.StringVar(value='—');tk.Label(f,textvariable=val,bg=PANEL,fg=TEXT,font=('Consolas',9),width=24).grid(row=i+3,column=2,sticky='e');tk.Label(f,textvariable=clip,bg=PANEL,fg=TEXT,width=10).grid(row=i+3,column=3);rows.append((cv,val,clip));self.draw_row(rows[-1],None)
-        self.panels[key]={'frame':f,'rows':rows,'status':status,'meter':m,'last':None,'hint':hint,'ip':ip,'names':names}
+            cv=tk.Canvas(f,bg=PANEL,height=20,width=180,highlightthickness=0);cv.grid(row=i+3,column=1,sticky='ew',padx=4,pady=4);val=tk.StringVar(value='— / — / —');clip=tk.StringVar(value='—');tk.Label(f,textvariable=val,bg=PANEL,fg=TEXT,font=('Consolas',9),width=24).grid(row=i+3,column=2,sticky='e');clip_label=tk.Label(f,textvariable=clip,bg=PANEL,fg=TEXT,width=12);clip_label.grid(row=i+3,column=3);rows.append((cv,val,clip,clip_label));self.draw_row(rows[-1],None)
+        self.panels[key]={'frame':f,'rows':rows,'status':status,'meter':m,'last':None,'telemetry':RxStatus(s),'hint':hint,'ip':ip,'names':names}
     def remove(self,key):
         self.bank.remove(key);p=self.panels.pop(key,None)
         if p:p['frame'].destroy()
@@ -221,13 +232,16 @@ class AudioTab(tk.Frame):
         self.panels.clear();self.empty.pack(anchor='w',pady=8);self.stats.set('No streams monitored.')
     @staticmethod
     def fmt(v):return '−∞' if v==-math.inf else f'{v:.1f}'
-    def draw_row(self,row,value):
-        cv,txt,clip=row;cv.delete('all');w=max(20,cv.winfo_width(),int(cv.cget('width')) if cv.winfo_width()<2 else 0);num=30;peak=value[0] if value else -math.inf
+    def draw_row(self,row,value,rx=None):
+        cv,txt,clip,*labels=row;cv.delete('all');w=max(20,cv.winfo_width(),int(cv.cget('width')) if cv.winfo_width()<2 else 0);num=30;peak=value[0] if value else -math.inf
         for j in range(num):
             threshold=-60+(j+1)*2;active=value is not None and peak>=threshold;color=('#de4654' if j>=28 else '#e5b34c' if j>=24 else '#37c983') if active else '#414963';cv.create_rectangle(j*w/num,2,(j+1)*w/num-2,18,fill=color,outline='')
         if value:
             p,r,h,c=value;txt.set(' / '.join(self.fmt(v) for v in (p,r,h)));clip.set(str(c))
         else:txt.set('— / — / —');clip.set('—')
+        if rx is not None:
+            clip.set(rx['status'].replace('_',' '))
+            if labels:labels[0].configure(fg={'SIGNAL':'#37c983','LOW':'#e5b34c','CLIP':'#de4654','NO_PACKETS':'#de4654','ERROR':'#de4654'}.get(rx['status'],MUTED))
     @staticmethod
     def draw_unavailable(cv):
         cv.delete('all');w=max(20,cv.winfo_width(),int(cv.cget('width')) if cv.winfo_width()<2 else 0)
@@ -269,12 +283,14 @@ class AudioTab(tk.Frame):
         live=0
         for key,p in self.panels.items():
             m=p['meter'];data=m.sample();err=self.bank.ports[key[1]].error
+            p['telemetry'].update(data,err)
+            rx=p['telemetry'].snapshot()
             if data['channels']:p['last']=(time.monotonic(),data['channels'])
             valid=data['live'] and not err;live+=int(valid)
             p['status'].set(('RECEIVER ERROR • '+err if err else 'RECEIVING RTP' if valid else 'NO CURRENT RTP')+f"  •  {data['packets']} packets  •  {data['gaps']} gaps"+('  •  inferred transmitter' if p['hint'] else ''))
-            vals=p['last'][1] if valid and p['last'] and time.monotonic()-p['last'][0]<.45 else []
+            vals=p['telemetry'].values if valid else []
             if self.winfo_ismapped():
-                for i,row in enumerate(p['rows']):self.draw_row(row,vals[i] if i<len(vals) else None)
+                for i,row in enumerate(p['rows']):self.draw_row(row,vals[i] if i<len(vals) and rx[i]['sample_valid'] else None,rx[i])
         if self.panels:self.stats.set(f'{live}/{len(self.panels)} streams receiving audio packets • {sum(p["meter"].stream.channels for p in self.panels.values())} channels selected')
         self.job=self.after(200,self.tick)
     def shutdown(self):

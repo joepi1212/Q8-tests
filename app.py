@@ -1,4 +1,5 @@
 import tkinter as tk
+from diagnostic_redaction import write_diagnostic
 from tkinter import ttk,messagebox,simpledialog,filedialog
 import threading,copy,json,time,sys,shutil,os,uuid
 from pathlib import Path
@@ -6,7 +7,6 @@ from datetime import datetime
 from q8_core import *
 from groups import *
 from remote import Bridge, companion_header
-from mvr_tab import MVRTab
 from audio_tab import AudioTab
 import queue
 from frame_discovery import LOCAL_LABEL, connection_target, selected_device, discover_frames
@@ -59,7 +59,7 @@ class StateToggle(Pill):
             except tk.TclError:pass
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('Q8 Switch • V0.8.0 | Offline Audio Lab'); self.geometry('900x650'); self.minsize(720,500); self.configure(bg=BG)
+        super().__init__(); self.title('Q8 Switch • V0.8.3 | Backups + Audio'); self.geometry('900x650'); self.minsize(720,500); self.configure(bg=BG)
         self.configfile=config_path(); self.config_error=None
         try:self.config=load(self.configfile)
         except Exception as e:self.config={'version':1,'devices':{}}; self.config_error=str(e)
@@ -84,9 +84,9 @@ class App(tk.Tk):
         brand=tk.Frame(header,bg=BG); brand.pack(side='left'); dots=tk.Canvas(brand,width=56,height=18,bg=BG,highlightthickness=0)
         dots.pack(anchor='w');
         for x,col in [(8,'#ff605c'),(26,'#ffbd44'),(44,'#00ca4e')]:dots.create_oval(x-5,4,x+5,14,fill=col,outline='')
-        label(brand,'Q8 Switch',25).pack(anchor='w'); label(brand,'BACKUPS  /  MULTIVIEWER  /  AUDIO',9,MUTED).pack(anchor='w')
+        label(brand,'Q8 Switch',25).pack(anchor='w'); label(brand,'BACKUPS  /  AUDIO',9,MUTED).pack(anchor='w')
         Pill(header,'⚙  Settings',self.open_settings,width=132,color='#414963').pack(side='right',padx=(8,0)); Pill(header,'Operator',self.open_operator,width=110,color='#414963').pack(side='right')
-        nav=tk.Frame(self.page,bg=BG); nav.pack(fill='x',padx=24,pady=(0,10)); self.switch_tab=Pill(nav,'Backups',lambda:self.show_tab('switching'),color=BLUE,width=135,height=38); self.switch_tab.pack(side='left',padx=(0,6)); self.mvr_button=Pill(nav,'Multiviewer',lambda:self.show_tab('mvr'),color='#414963',width=145,height=38); self.mvr_button.pack(side='left',padx=(0,6)); self.audio_button=Pill(nav,'Input Audio',lambda:self.show_tab('audio'),color='#414963',width=145,height=38); self.audio_button.pack(side='left');
+        nav=tk.Frame(self.page,bg=BG); nav.pack(fill='x',padx=24,pady=(0,10)); self.switch_tab=Pill(nav,'Backups',lambda:self.show_tab('switching'),color=BLUE,width=135,height=38); self.switch_tab.pack(side='left',padx=(0,6)); self.audio_button=Pill(nav,'Input Audio',lambda:self.show_tab('audio'),color='#414963',width=145,height=38); self.audio_button.pack(side='left');
         quick=tk.Frame(self.page,bg=BG); quick.pack(fill='x',padx=24,pady=(0,12))
         self.arm_toggle=StateToggle(quick,'SIM WRITES',self.armed,lambda:(self.count(),self.render_groups()),width=190,height=44); self.arm_toggle.pack(side='left',fill='x',expand=True,padx=(0,5))
         self.companion_toggle=StateToggle(quick,'COMPANION',self.remote_enabled,self.publish,width=190,height=44); self.companion_toggle.pack(side='left',fill='x',expand=True,padx=5)
@@ -106,14 +106,14 @@ class App(tk.Tk):
         gh=tk.Frame(self.page,bg=BG); gh.pack(fill='x',padx=24,pady=(0,8)); label(gh,'Your groups',17).pack(side='left'); Pill(gh,'+ Configure groups',self.open_settings,width=178,color='#414963').pack(side='right')
         gc=tk.Frame(self.page,bg=BG); gc.pack(fill='both',expand=True,padx=24); self.group_canvas=tk.Canvas(gc,bg=BG,height=180,highlightthickness=0); self.group_canvas.pack(side='left',fill='both',expand=True); scrollbar=ttk.Scrollbar(gc,orient='vertical',command=self.group_canvas.yview); scrollbar.pack(side='right',fill='y'); self.group_canvas.configure(yscrollcommand=scrollbar.set); self.group_frame=tk.Frame(self.group_canvas,bg=BG); self.group_window=self.group_canvas.create_window((0,0),window=self.group_frame,anchor='nw'); self.group_frame.bind('<Configure>',lambda e:self.group_canvas.configure(scrollregion=self.group_canvas.bbox('all'))); self.group_canvas.bind('<Configure>',lambda e:self.group_canvas.itemconfigure(self.group_window,width=e.width))
         bottom=tk.Frame(self.page,bg=BG); bottom.pack(fill='x',padx=24,pady=(12,20)); self.global_state=tk.StringVar(value='ALL NATIVE GROUPS'); tk.Label(bottom,textvariable=self.global_state,bg=BG,fg=MUTED,font=('Segoe UI',11,'bold')).pack(anchor='w',pady=(0,6)); buttons=tk.Frame(bottom,bg=BG); buttons.pack(fill='x'); self.all_main=Pill(buttons,'ALL MAIN',lambda:self.group_switch('all','MAIN'),color=GREEN,height=54); self.all_main.pack(side='left',fill='x',expand=True,padx=(0,5)); self.all_bu=Pill(buttons,'ALL BACKUP',lambda:self.group_switch('all','BACKUP'),color=BACKUP_RED,height=54); self.all_bu.pack(side='left',fill='x',expand=True,padx=5); self.all_toggle=Pill(buttons,'↔  TOGGLE',lambda:self.group_switch('all','TOGGLE'),color=BLUE,height=54); self.all_toggle.pack(side='left',fill='x',expand=True,padx=(5,0))
-        self.switch_widgets=[gh,gc,bottom]; self.mvr_tab=MVRTab(self.page,self); self.audio_tab=AudioTab(self.page,self); self.active_tab='switching'
+        self.switch_widgets=[gh,gc,bottom]; self.audio_tab=AudioTab(self.page,self); self.active_tab='switching'
         # Keep the original control widgets alive in a nonmodal settings window.
         settings=tk.Toplevel(self); self.settings_window=settings; settings.title('Q8 Switch • Settings'); settings.geometry('1080x740'); settings.minsize(760,560); settings.configure(bg=BG); settings.transient(self); settings.protocol('WM_DELETE_WINDOW',settings.withdraw); settings.withdraw()
         label(settings,'Settings',22).pack(anchor='w',padx=20,pady=(12,8))
         notebook=ttk.Notebook(settings); notebook.pack(fill='both',expand=True,padx=16,pady=(0,16)); connection=tk.Frame(notebook,bg=BG); sources=tk.Frame(notebook,bg=BG); diagnostics=tk.Frame(notebook,bg=BG); notebook.add(connection,text='Connection & Companion'); notebook.add(sources,text='Sources & groups'); notebook.add(diagnostics,text='Diagnostics'); self.settings_tabs=notebook; self.sources_tab=sources
         conn=tk.Frame(connection,bg=BG); conn.pack(fill='x',padx=16,pady=16); label(conn,'Frame discovery is on the main screen.',10,MUTED).pack(side='left',padx=(0,8)); self.refreshbtn=ttk.Button(conn,text='Refresh',command=self.refresh); self.refreshbtn.pack(side='left'); ttk.Button(conn,text='Demo',command=self.demo).pack(side='left',padx=6)
         ttk.Checkbutton(connection,text='Live refresh',variable=self.auto).pack(anchor='w',padx=16,pady=8); label(connection,'FRAME / SIM WRITES and COMPANION switches are on the main screen.',10,MUTED).pack(anchor='w',padx=16,pady=8); ttk.Button(connection,text='Install bundled Companion module…',command=self.deploy_module).pack(anchor='w',padx=16,pady=8)
-        label(connection,'Physical writes include native backup and guarded MVR recall. Arm on the main screen only when safe to switch.',10,MUTED).pack(anchor='w',padx=16,pady=12)
+        label(connection,'Physical writes include native backup switching. Arm on the main screen only when safe to switch.',10,MUTED).pack(anchor='w',padx=16,pady=12)
         opts=tk.Frame(sources,bg=BG); opts.pack(fill='x',padx=12,pady=(12,2)); self.mode_label=label(opts,'NATIVE BACKUP PAIRS',11); self.mode_label.pack(side='left'); self.mode.trace_add('write',lambda *_:self.change_mode()); ttk.Button(opts,text='Select all',command=lambda:self.tree.selection_set(self.tree.get_children())).pack(side='left',padx=6); ttk.Button(opts,text='Clear',command=lambda:self.tree.selection_remove(self.tree.selection())).pack(side='left'); self.mapbtn=ttk.Button(opts,text='Map selected layer',command=self.map_layer)
         advanced=tk.Menubutton(opts,text='Advanced ▾',bg=PANEL,fg=TEXT,activebackground='#39435b',activeforeground=TEXT,relief='flat',padx=12,pady=8); menu=tk.Menu(advanced,tearoff=False); menu.add_command(label='Native backup pairs',command=lambda:self.mode.set('Native backup pairs')); menu.add_command(label='Cropped layer mapping (experimental)',command=lambda:self.mode.set('Cropped layer mapping')); advanced.configure(menu=menu); advanced.pack(side='right')
         self.tree=ttk.Treeview(sources,columns=('name','main','backup','active'),show='headings',selectmode='extended'); self.tree.configure(height=5); self.tree.pack(fill='both',expand=True,padx=12,pady=8)
@@ -151,14 +151,12 @@ class App(tk.Tk):
         if tab==self.active_tab:return
         self.active_tab=tab
         for w in self.switch_widgets:w.pack_forget()
-        self.mvr_tab.pack_forget(); self.audio_tab.pack_forget()
-        if tab=='mvr':
-            self.mvr_tab.pack(fill='both',expand=True,padx=24,pady=(0,12)); self.mvr_tab.render(force=True)
-        elif tab=='audio':
+        self.audio_tab.pack_forget()
+        if tab=='audio':
             self.audio_tab.pack(fill='both',expand=True,padx=24,pady=(0,12)); self.audio_tab.on_open()
         else:
             gh,gc,bottom=self.switch_widgets; gh.pack(fill='x',padx=24,pady=(0,8)); gc.pack(fill='both',expand=True,padx=24); bottom.pack(fill='x',padx=24,pady=(12,20))
-        self.switch_tab.configure(color=BLUE if tab=='switching' else '#414963'); self.mvr_button.configure(color=BLUE if tab=='mvr' else '#414963'); self.audio_button.configure(color=BLUE if tab=='audio' else '#414963'); self.after_idle(self.layout_page); self.page_canvas.yview_moveto(0)
+        self.switch_tab.configure(color=BLUE if tab=='switching' else '#414963'); self.audio_button.configure(color=BLUE if tab=='audio' else '#414963'); self.after_idle(self.layout_page); self.page_canvas.yview_moveto(0)
     def open_settings(self):
         self.settings_window.deiconify(); self.settings_window.lift()
     def manage_groups(self):
@@ -219,7 +217,7 @@ class App(tk.Tk):
         if self.online:self.status.set(self.connection_status())
     def count(self):
         n=len(self.tree.selection()); self.summary.set(f'{n} selected / {len(self.tree.get_children())} available'); enabled=(not self.busy or self.polling) and n>0 and (self.device is None or ((is_virtual(self.device) or is_physical_q8(self.device)) and self.armed.get() and self.online and time.monotonic()-self.last_readback<15 and (is_virtual(self.device) or self.mode.get()=='Native backup pairs'))); states={self.tree.item(k,'tags')[0] for k in self.tree.selection() if self.tree.item(k,'tags')} if self.online and (self.device is None or time.monotonic()-self.last_readback<15) else set(); self.mainbtn.show_disabled_color=states=={'MAIN'}; self.bubtn.show_disabled_color=states=={'BACKUP'}; self.mainbtn.configure(color=GREEN if states=={'MAIN'} else '#414963',state='normal' if enabled else 'disabled'); self.bubtn.configure(color=BACKUP_RED if states=={'BACKUP'} else '#414963',state='normal' if enabled else 'disabled'); self.publish()
-    def run(self,task,done,*,quiet=False,jid=None,polling=False):
+    def run(self,task,done,*,quiet=False,jid=None,polling=False,on_error=None):
         if self.busy:return
         self.busy=True; self.polling=polling
         if not polling:
@@ -230,6 +228,7 @@ class App(tk.Tk):
             self.busy=False; self.polling=False; self.connectbtn.configure(state='normal'); self.refreshbtn.configure(state='normal')
             if err:
                 self.armed.set(False); self.online=False; self.status.set('OFFLINE / UNVERIFIED • refresh before arming'); self.log('ERROR: '+err); self.bridge.complete(jid,'failed',err)
+                if on_error is not None: on_error(err)
                 if not quiet:messagebox.showerror('Q8 controller',err)
             else:
                 self.online=True; self.last_readback=time.monotonic(); done(val); self.bridge.complete(jid,'confirmed')
@@ -238,7 +237,21 @@ class App(tk.Tk):
                 generation,callback=self.local_pending; self.local_pending=None
                 if not err and generation==self.generation:self.after(0,callback)
                 else:self.log('Local switch cancelled: device readback failed or configuration changed.')
+        def expired():
+            # No device operation started. Keep verified readback and arm state.
+            self.busy = self.polling = False
+            self.connectbtn.configure(state='normal')
+            self.refreshbtn.configure(state='normal')
+            self.log('Companion command expired before execution.')
+            if on_error is not None:
+                on_error('Command expired before execution.')
+            self.count()
+            self.render_groups()
+
         def worker():
+            if jid and not self.bridge.begin(jid):
+                self.after(0, expired)
+                return
             try: val=task(); self.after(0,lambda:finish(val,None))
             except Exception as e:
                 err=str(e); self.after(0,lambda:finish(None,err))
@@ -447,9 +460,9 @@ class App(tk.Tk):
         reason=('Remote switching disabled' if not self.remote_enabled.get() else 'Connect to a frame or official simulator' if not connected else 'Q8 offline' if not self.online else 'Readback stale' if not fresh else 'Close the setup dialog' if modal else ('Frame writes disarmed' if physical else 'Simulator writes disarmed') if self.device and not self.armed.get() else 'Switch in progress' if self.busy and not self.polling else '')
         if hasattr(self,'remote_summary'):
             self.remote_summary.set('Companion • '+('READY FOR SWITCHING' if self.remote_enabled.get() and ready else reason or 'NOT READY'))
-        mvr_rows,mvr_context=self.mvr_tab.remote_state() if hasattr(self,'mvr_tab') else ([],None)
-        self.bridge.publish({'audio_inputs':self.audio_tab.embedded_status() if hasattr(self,'audio_tab') else [],'mvr_presets':mvr_rows,'mvr_context':mvr_context,'feedback_fresh':fresh,'readback_age_seconds':round(age,2),'refresh_in_progress':self.polling,'not_ready_reason':reason,'version':'0.8.0','device':self.context,'context':f'{self.context}:{self.generation}','online':connected and self.online,'demo':not connected,'armed':self.armed.get(),'remote_enabled':self.remote_enabled.get(),'ready':ready,'global_state':aggregate_state(self.snap,self.groups,connected and self.online),'groups':[{'id':g['id'],'name':g['name'],'mode':g['mode'],'state':group_state(self.snap,g) if self.online else 'OFFLINE'} for g in self.groups if connected and (not physical or g['mode']=='pairs')]})
+        self.bridge.publish({'audio_inputs':self.audio_tab.embedded_status() if hasattr(self,'audio_tab') else [],'audio_rx':self.audio_tab.network_status() if hasattr(self,'audio_tab') else [],'feedback_fresh':fresh,'readback_age_seconds':round(age,2),'refresh_in_progress':self.polling,'not_ready_reason':reason,'version':'0.8.3','device':self.context,'context':f'{self.context}:{self.generation}','online':connected and self.online,'demo':not connected,'armed':self.armed.get(),'remote_enabled':self.remote_enabled.get(),'ready':ready,'global_state':aggregate_state(self.snap,self.groups,connected and self.online),'groups':[{'id':g['id'],'name':g['name'],'mode':g['mode'],'state':group_state(self.snap,g) if self.online else 'OFFLINE'} for g in self.groups if connected and (not physical or g['mode']=='pairs')]})
     def remote_tick(self):
+        self.bridge.expire()
         self.publish()
         for _ in range(16):
             try: method,route,code,detail=self.bridge.events.get_nowait()
@@ -462,7 +475,7 @@ class App(tk.Tk):
             if self.device is None or not (is_virtual(self.device) or is_physical_q8(self.device)) or not self.remote_enabled.get() or not self.online or context!=f'{self.context}:{self.generation}' or self.busy or (self.device and (not self.armed.get() or time.monotonic()-self.last_readback>=15)):self.bridge.complete(jid,'failed','Controller busy, disabled, or configuration changed.'); self.log('Companion queued switch rejected: controller busy, disabled, stale or configuration changed.')
             else:
                 self.log(f'Companion executing {gid} → {target}')
-                self.mvr_tab.remote_recall(jid,gid[4:],target) if gid.startswith('mvr:') else self.group_switch(gid,target,jid)
+                self.group_switch(gid,target,jid)
         except queue.Empty:pass
         self.after(100,self.remote_tick)
     def remote_setup(self):
@@ -532,12 +545,12 @@ class App(tk.Tk):
         path=filedialog.asksaveasfilename(parent=self,defaultextension='.json',initialfile='Q8-diagnostics.json',filetypes=[('JSON','*.json')])
         if not path:return
         try:
-            with open(path,'w',encoding='utf-8') as f: json.dump({'version':'0.8.0','snapshot':self.snap,'maps':self.maps,'groups':self.groups,'log':self.logbox.get('1.0','end')},f,indent=2)
-            self.log('Diagnostics exported; no authentication token included.')
+            report = {'version': '0.8.3', 'snapshot': self.snap, 'maps': self.maps,
+                      'groups': self.groups, 'log': self.logbox.get('1.0', 'end')}
+            write_diagnostic(path, report, self)
+            self.log('Filtered diagnostics saved. Review device names and network addresses before sharing.')
         except Exception as e:messagebox.showerror('Diagnostics',str(e))
     def close(self):
-        if self.mvr_tab.in_progress and self.busy:
-            messagebox.showinfo('MVR operation','Allow the current MVR operation to finish before closing.');return
         self.discovery_stop.set(); self.audio_tab.shutdown(); self.armed.set(False); self.remote_enabled.set(False); self.bridge.stop()
         for job in self.tk.splitlist(self.tk.call('after','info')):
             try:self.after_cancel(job)

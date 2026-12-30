@@ -3,13 +3,9 @@ from datetime import datetime, timezone
 from urllib.parse import urlencode
 from q8_core import BASE, INPUTS
 
-# Remove credentials if unexpectedly included in the response.
-SENSITIVE={'auth','authorization','token','accesstoken','refreshtoken','password','passwd','secret','starttime','sn','serialnumber','apikey','privatekey','credential','credentials','cookie','sessiontoken'}
-def sanitize(value):
-    if isinstance(value,dict):
-        return {k:sanitize(v) for k,v in value.items() if ''.join(c for c in k.lower() if c.isalnum()) not in SENSITIVE}
-    if isinstance(value,list):return [sanitize(x) for x in value]
-    return value
+from diagnostic_redaction import SENSITIVE, redact
+
+sanitize = redact  # Backwards-compatible probe API.
 
 def collect(device):
     # PixelFlow uses device nodeId, falling back to 1. Single-frame probe.
@@ -22,8 +18,8 @@ def collect(device):
                 data=result.get('data',{}); rows=data.get('list',[])
                 if not isinstance(rows,list):raise ValueError('Missing input list')
                 result={'totalCount':data.get('totalCount',len(rows)),'inputs':[{'interfaceId':x.get('interfaceId'),'name':x.get('general',{}).get('name'),'state':x.get('state'),'connectorInfo':x.get('auxiliaryInfo',{}).get('connectorInfo'),'audio':x.get('audio')} for x in rows if isinstance(x,dict) and isinstance(x.get('audio'),dict)]}
-            report['responses'][key]=sanitize(result)
+            report['responses'][key]=result
         except Exception as exc:
             # Do not export arbitrary exception messages that could contain secrets.
             report['errors'][key]={'type':type(exc).__name__,'http_status':getattr(exc,'code',None)}
-    return report
+    return redact(report, device=device)

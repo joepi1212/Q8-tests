@@ -12,16 +12,20 @@ class Stream:
     channels: int
     rate: int = 48000
     name: str = 'AES67 stream'
+    lab_only: bool = False
     def __post_init__(self):
         g=ipaddress.IPv4Address(self.group); s=ipaddress.IPv4Address(self.source)
         if not g.is_multicast or g in ipaddress.IPv4Network('224.0.0.0/24') or g in ipaddress.IPv4Network('232.0.0.0/8'):
             raise ValueError('Use an existing IPv4 ASM multicast stream (not local-control or SSM).')
-        if s.is_multicast or s.is_unspecified or s.is_loopback or s.is_reserved: raise ValueError('Enter the actual transmitter IPv4 address.')
+        if self.lab_only:
+            if str(s) != '127.0.0.1' or g not in ipaddress.IPv4Network('239.255.42.0/24'):
+                raise ValueError('Packet lab requires loopback and its isolated multicast range.')
+        elif s.is_multicast or s.is_unspecified or s.is_loopback or s.is_reserved: raise ValueError('Enter the actual transmitter IPv4 address.')
         if not 1024<=self.port<=65535 or not 96<=self.pt<=127 or self.bits not in (16,24) or not 1<=self.channels<=8 or self.rate!=48000:
             raise ValueError('Supported: RTP dynamic PT 96–127, L16/L24, 48 kHz, 1–8 channels, UDP port 1024–65535.')
 
 
-def parse_sdp(text, source_override=''):
+def parse_sdp(text, source_override='', *, lab_only=False):
     if len(text)>65536: raise ValueError('SDP too large.')
     lines=[x.strip() for x in text.splitlines() if x.strip()]; media=[i for i,x in enumerate(lines) if x.startswith('m=')]
     if len(media)!=1: raise ValueError('Import a single audio flow SDP (one media section).')
@@ -39,7 +43,7 @@ def parse_sdp(text, source_override=''):
         if source and source!=srcs[0][4]: raise ValueError('Transmitter address differs from SDP.')
         source=srcs[0][4]
     if not source: raise ValueError('SDP has no source filter; enter transmitter IPv4 address.')
-    return Stream(group,int(m[1]),source,pt,int(bits),int(ch or 1),int(rate),next((x[2:][:100] for x in lines if x.startswith('s=')),'AES67 stream'))
+    return Stream(group,int(m[1]),source,pt,int(bits),int(ch or 1),int(rate),next((x[2:][:100] for x in lines if x.startswith('s=')),'AES67 stream'),lab_only=lab_only)
 
 
 def decode(packet,stream):

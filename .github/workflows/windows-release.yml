@@ -1,0 +1,72 @@
+name: Q8 Windows regression and build
+on:
+  workflow_dispatch:
+  push:
+    branches: [q8-backups-audio]
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    if: github.ref == 'refs/heads/q8-backups-audio'
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      Q8_DISABLE_AUTO_DISCOVERY: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.x'
+      - name: Companion SDK schema and regression
+        working-directory: companion-modules/q8-group-controller
+        run: |
+          npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node validate-manifest.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build standalone executable
+        shell: cmd
+        run: BUILD_WINDOWS_EXE.cmd
+      - name: Offline executable smoke test
+        shell: pwsh
+        run: |
+          $state = Join-Path $env:RUNNER_TEMP 'q8-smoke-state'
+          New-Item -ItemType Directory -Force $state | Out-Null
+          $env:APPDATA = $state
+          $env:LOCALAPPDATA = $state
+          $p = Start-Process -FilePath .\dist\Q8_Switch_v0.8.3.exe -PassThru
+          try {
+            # PyInstaller onefile uses a bootstrap process and a GUI child.
+            $deadline = (Get-Date).AddSeconds(60)
+            $window = $null
+            do {
+              Start-Sleep -Milliseconds 500
+              $p.Refresh()
+              if ($p.HasExited) { throw "Executable exited early ($($p.ExitCode))" }
+              $window = Get-Process -Name 'Q8_Switch_v0.8.3' -ErrorAction SilentlyContinue |
+                Where-Object { $_.MainWindowHandle -ne 0 -and $_.MainWindowTitle -like 'Q8 Switch*' } |
+                Select-Object -First 1
+            } until ($window -or (Get-Date) -ge $deadline)
+            if (!$window) { throw 'No Q8 application window appeared' }
+            Start-Sleep -Seconds 5
+            $window.Refresh()
+            if ($window.HasExited) { throw 'Q8 application window exited early' }
+            Write-Host "Offline Q8 Controller startup passed"
+          } finally {
+            Get-Process -Name 'Q8_Switch_v0.8.3' -ErrorAction SilentlyContinue |
+              Stop-Process -Force -ErrorAction SilentlyContinue
+          }
+      - name: Verify Windows artifact
+        run: Get-FileHash .\dist\Q8_Switch_v0.8.3.exe -Algorithm SHA256 | Format-List
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Q8-Switch-Backups-Audio-Windows-x64
+          path: dist/Q8_Switch_v0.8.3.exe
+          if-no-files-found: error
+

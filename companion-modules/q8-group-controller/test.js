@@ -15,16 +15,70 @@ test('global presets are registered before any successful device read and surviv
  Module._load=function(name,...args){if(name==='@companion-module/base')return {InstanceBase:Base,InstanceStatus:{Ok:'ok',ConnectionFailure:'fail',Connecting:'connecting'}};return old.call(this,name,...args)};let Type;try{delete require.cache[require.resolve('./main')];Type=require('./main')}finally{Module._load=old}
  const m=new Type();m.poll=()=>{};await m.configUpdated({});assert.equal(m.registrations,1);assert.equal(Object.keys(m.presets).length,3);assert.deepEqual(Object.keys(m.presets),['all_main','all_backup','all_toggle']);m.apply(null);assert.equal(m.registrations,1);m.apply(snapshot);assert.equal(m.registrations,2);m.apply(snapshot);m.apply(null);assert.equal(m.registrations,2);assert(m.presets.all_main&&m.presets.all_backup);m.reportStatus('fail','offline');m.reportStatus('fail','offline');assert.equal(m.statusUpdates,2);await m.destroy()
 })
-test('MVR preset action sends recall and only marks verified match',async()=>{
- const Module=require('node:module'),old=Module._load;class Base{setActionDefinitions(x){this.actions=x}setFeedbackDefinitions(x){this.feedbacks=x}setPresetDefinitions(s,x){this.presets=x}setVariableDefinitions(){}setVariableValues(){}checkFeedbacks(){}updateStatus(){}log(){}}
- Module._load=function(name,...args){if(name==='@companion-module/base')return {InstanceBase:Base,InstanceStatus:{Ok:'ok',ConnectionFailure:'fail',Connecting:'connecting'}};return old.call(this,name,...args)};let Type;try{delete require.cache[require.resolve('./main')];Type=require('./main')}finally{Module._load=old}
- const pid='b'.repeat(32),job='a'.repeat(32),p={id:pid,name:'Show',screen:4096,match:false};let posted=false;const m=new Type();m.epoch=1;m.call=async(path,method)=>{if(method==='POST'){assert.equal(path,`/api/v1/mvr/${pid}/recall`);posted=true;return {job}}if(path.includes('/jobs/'))return {state:'confirmed'};return {...snapshot,mvr_presets:[{...p,match:true}]}};m.apply({...snapshot,mvr_presets:[p]});assert(m.presets.all_main);const preset=m.presets['mvr_'+pid];assert.equal(preset.steps[0].down[0].actionId,'mvr_recall');assert.equal(m.feedbacks.mvr_match.callback({options:{preset:pid}}),false);await m.actions.mvr_recall.callback({options:{preset:pid}});assert(posted);assert.equal(m.feedbacks.mvr_match.callback({options:{preset:pid}}),true);m.apply(null);assert.equal(m.feedbacks.mvr_match.callback({options:{preset:pid}}),false)
-})
 test('embedded audio availability is distinct from amplitude, stale, and loss',()=>{
  const {audioState,audioStyle}=require('./logic');const id='1280:0';const s={...snapshot,audio_inputs:[{id,name:'Playback',channel:0,status:'AVAILABLE',level_dbfs:null}]};assert.equal(audioState(s,id),'AVAILABLE');assert.equal(audioStyle(s,id).text,'Playback CH 1\nAVAILABLE');assert.equal(audioStyle(s,id).bgcolor,0x168344);const lost={...s,audio_inputs:[{...s.audio_inputs[0],status:'AUDIO_LOST'}]};assert.equal(audioStyle(lost,id).bgcolor,0xc8343f);assert.equal(audioState({...lost,feedback_fresh:false},id),'UNKNOWN');assert.equal(audioState(null,id),'UNKNOWN');assert.equal(audioState(s,'../bad'),'UNKNOWN');assert.equal(audioState({...s,audio_inputs:[]},id),'UNKNOWN')
 })
 test('embedded feedback options register without adding any switch actions',()=>{
  const Module=require('node:module'),old=Module._load;class Base{setActionDefinitions(x){this.actions=x}setFeedbackDefinitions(x){this.feedbacks=x}setPresetDefinitions(s,x){this.presets=x}setVariableDefinitions(){}setVariableValues(){}checkFeedbacks(){}updateStatus(){}log(){}}
  Module._load=function(name,...args){if(name==='@companion-module/base')return {InstanceBase:Base,InstanceStatus:{Ok:'ok',ConnectionFailure:'fail',Connecting:'connecting'}};return old.call(this,name,...args)};let Type;try{delete require.cache[require.resolve('./main')];Type=require('./main')}finally{Module._load=old}
- const m=new Type();const id='1280:0';m.apply({...snapshot,audio_inputs:[{id,name:'Playback',channel:0,status:'AUDIO_LOST'}]});assert(m.presets.all_main);assert.equal(m.feedbacks.audio_live.options[0].choices[0].id,id);assert.equal(m.feedbacks.audio_state.callback({options:{input:id,state:'AUDIO_LOST'}}),true);assert.equal(m.feedbacks.audio_live.callback({options:{input:id}}).bgcolor,0xc8343f);assert(!Object.keys(m.actions).some(k=>k.startsWith('audio')));m.apply(null);assert.equal(m.feedbacks.audio_state.callback({options:{input:id,state:'AUDIO_LOST'}}),false)
+ const m=new Type();const id='1280:0';m.apply({...snapshot,audio_inputs:[{id,name:'Playback',channel:0,status:'AUDIO_LOST'}]});assert(m.presets.all_main);assert.equal(m.feedbacks.audio_live.options[0].choices[0].id,id);assert.equal(m.feedbacks.audio_state.callback({options:{input:id,state:'AUDIO_LOST'}}),true);assert.equal(m.feedbacks.audio_live.callback({options:{input:id}}).bgcolor,0xc8343f);assert(!('mvr_recall' in m.actions))
+ assert(!('mvr_match' in m.feedbacks))
+ assert(!Object.keys(m.actions).some(k=>k.startsWith('audio')));m.apply(null);assert.equal(m.feedbacks.audio_state.callback({options:{input:id,state:'AUDIO_LOST'}}),false)
+})
+
+test('group POSTs carry a deadline and expired jobs are never retried', async () => {
+ const Module = require('node:module'), old = Module._load
+ let Type
+ try {
+  Module._load = function(name,...args) {
+   if (name === '@companion-module/base') return {InstanceBase:class {log(){} setVariableValues(){}}}
+   return old.call(this,name,...args)
+  }
+  delete require.cache[require.resolve('./main')]
+  Type = require('./main')
+ } finally { Module._load = old }
+ const seen = []
+ const server = http.createServer((req,res)=>{
+  seen.push([req.method,req.headers['x-q8-deadline-ms']])
+  res.setHeader('Content-Type','application/json')
+  res.end(JSON.stringify(req.method === 'POST'
+   ? {job:'a'.repeat(32),state:'queued'}
+   : {state:'failed',detail:'Command expired before execution'}))
+ })
+ await new Promise(r=>server.listen(0,'127.0.0.1',r))
+ const m = new Type()
+ m.config = {port:server.address().port,token:'good'}
+ m.epoch = 1
+ const now = Date.now
+ try {
+  Date.now = () => 1700000000000
+  await assert.rejects(m.switch('all','toggle'),/expired/)
+  assert.equal(m.switching,false)
+  const pair = [['POST','1700000001500'],['GET',undefined]]
+  assert.deepEqual(seen,pair)
+ } finally { Date.now = now; server.close() }
+})
+test('AES67 RX feedback is independent of Q8, validates provenance and never fakes silence',()=>{
+ const {rxState,rxStyle}=require('./logic');const id='rx-'+'a'.repeat(24)
+ const row={id,name:'Test stream',label:'CH 1',channel:1,source:'aes67_pcm',fresh:true,sample_valid:true,status:'SIGNAL',peak_dbfs:-12.3}
+ const s={online:false,feedback_fresh:false,ready:false,audio_rx:[row]}
+ assert.equal(rxState(s,id),'SIGNAL');assert.match(rxStyle(s,id).text,/-12.3 dBFS/)
+ assert.equal(rxStyle(s,id).bgcolor,0x168344)
+ for(const [patch,want] of [[{fresh:false},'STALE'],[{source:'simulation'},'UNKNOWN'],[{sample_valid:false},'UNKNOWN'],[{status:'SILENT',peak_dbfs:null},'SILENT'],[{status:'NO_PACKETS',sample_valid:false},'NO_PACKETS'],[{status:'CLIP'},'CLIP']])assert.equal(rxState({...s,audio_rx:[{...row,...patch}]},id),want)
+ assert.equal(rxState(null,id),'UNKNOWN')
+ assert(!rxStyle({...s,audio_rx:[{...row,fresh:false}]},id).text.includes('dBFS'))
+ assert.equal(rxStyle({...s,audio_rx:[{...row,status:'CLIP'}]},id).bgcolor,0xc8343f)
+})
+
+test('RX feedback registers without adding switching actions or changing existing presets',()=>{
+ const Module=require('node:module'),old=Module._load;class Base{setActionDefinitions(x){this.actions=x}setFeedbackDefinitions(x){this.feedbacks=x}setPresetDefinitions(s,x){this.presets=x}setVariableDefinitions(){}setVariableValues(){}checkFeedbacks(){}updateStatus(){}log(){}}
+ Module._load=function(name,...args){if(name==='@companion-module/base')return {InstanceBase:Base,InstanceStatus:{Ok:'ok',ConnectionFailure:'fail',Connecting:'connecting'}};return old.call(this,name,...args)};let Type;try{delete require.cache[require.resolve('./main')];Type=require('./main')}finally{Module._load=old}
+ const m=new Type();const id='rx-'+'1'.repeat(24);const r={id,name:'RX 1',label:'CH 1',source:'aes67_pcm',channel:1,status:'CLIP',sample_valid:true,fresh:true,peak_dbfs:0}
+ m.apply({online:false,feedback_fresh:false,ready:false,groups:[],audio_rx:[r]})
+ assert(m.presets.all_main);assert.equal(m.feedbacks.rx_live.options[0].choices[0].id,id)
+ assert.equal(m.feedbacks.rx_state.callback({options:{rx:id,state:'CLIP'}}),true)
+ assert(!('mvr_recall' in m.actions))
+ assert(!('mvr_match' in m.feedbacks))
+ assert(!Object.keys(m.actions).some(k=>k.startsWith('rx')))
+ m.apply(null);assert.equal(m.feedbacks.rx_state.callback({options:{rx:id,state:'CLIP'}}),false)
 })

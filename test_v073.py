@@ -37,5 +37,6 @@ class AudioUI(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'APPDATA':tmp,'LOCALAPPDATA':tmp}):
             a=App();a.auto.set(False);a.update()
             try:
-                a.audio_button.invoke();a.audio_tab.network_visible.set(True);a.audio_tab.toggle_network();a.update();self.assertTrue(a.audio_tab.winfo_ismapped());self.assertFalse(a.audio_tab.bank.flows);self.assertFalse(a.armed.get());self.assertTrue(a.audio_tab.started);a.mvr_button.invoke();a.update();self.assertTrue(a.mvr_tab.winfo_ismapped());a.switch_tab.invoke();a.update();self.assertTrue(a.switch_widgets[0].winfo_ismapped());self.assertFalse(a.audio_tab.bank.flows)
+                a.audio_button.invoke();a.audio_tab.network_visible.set(True);a.audio_tab.toggle_network();a.update();self.assertTrue(a.audio_tab.winfo_ismapped());self.assertFalse(a.audio_tab.bank.flows);self.assertFalse(a.armed.get());self.assertTrue(a.audio_tab.started);a.switch_tab.invoke();a.update();self.assertTrue(a.switch_widgets[0].winfo_ismapped());self.assertFalse(a.audio_tab.bank.flows)
             finally:a.close()
+
