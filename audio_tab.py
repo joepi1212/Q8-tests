@@ -1,7 +1,8 @@
 """Read-only AES67 discovery and independent, actual-sample meter banks."""
 import tkinter as tk
+from diagnostic_redaction import write_diagnostic
 from tkinter import ttk, filedialog, messagebox
-import math,time,json,threading,queue
+import math,time,threading,queue
 from matrix_probe import collect
 from dataclasses import asdict
 from dante_discovery import DanteDiscovery
@@ -113,8 +114,8 @@ class AudioTab(tk.Frame):
         try:
             snap=self.fresh_snapshot();found,scanned,errors,last=self.dante.snapshot() if self.dante else ([],[],{},None)
             report={'version':'0.8.0','frame_connected':bool(self.frame_host()),'fresh_readback':snap is not None,'control_adapter':route_address(self.frame_host()),'adapter_addresses':list(self.network),'native_services':[asdict(s) for s in found],'native_scanned':scanned,'native_errors':errors,'native_scan_completed':last is not None,'aes67_announced':sum(c[3]=='Announced' for c in self.choices),'monitored_streams':len(self.panels),'audio':q8_audio_report(snap),'embedded_status':self.embedded_status()}
-            with open(path,'w',encoding='utf-8') as f:json.dump(report,f,indent=2)
-            messagebox.showinfo('Audio diagnostics','Saved. Contains local IPs and channel/device names, but no authentication or audio samples.',parent=self)
+            write_diagnostic(path, report, self.app)
+            messagebox.showinfo('Audio diagnostics','Filtered report saved. Review local IPs and channel/device names before sharing.',parent=self)
         except Exception as e:messagebox.showerror('Audio diagnostics',str(e),parent=self)
     def export_matrix_probe(self):
         device=getattr(self.app,'device',None)
@@ -139,7 +140,7 @@ class AudioTab(tk.Frame):
         if device is not getattr(self.app,'device',None):self.probe_status.set('Frame changed; probe discarded.');return
         if error:self.probe_status.set('Probe failed: '+error);return
         try:
-            with open(path,'w',encoding='utf-8') as f:json.dump(result,f,indent=2)
+            write_diagnostic(path, result, self.app)
             self.probe_status.set(f"Saved • {len(result['responses'])}/2 responses • {len(result['errors'])} errors. Upload JSON for analysis.")
         except OSError:self.probe_status.set('Could not save probe file.')
     def load_sdp(self):

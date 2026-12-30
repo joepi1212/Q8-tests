@@ -1,18 +1,17 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-where py >nul 2>nul
-if errorlevel 1 (set "PY=python") else (set "PY=py -3")
+set "PY=python"
+if not defined CI (
+  where py >nul 2>nul
+  if not errorlevel 1 set "PY=py -3.12"
+)
 echo Build machine only: Python, Node.js and network access required. End users need none.
 if not exist mvr-engine.exe goto fail
 where npm.cmd >nul 2>nul
 if errorlevel 1 goto fail
-pushd companion-modules\q8-group-controller
-if exist package-lock.json (
-  call npm.cmd ci --omit=dev --ignore-scripts --no-audit --no-fund
-) else (
-  call npm.cmd install --omit=dev --ignore-scripts --no-audit --no-fund
-)
+pushd companion-modules\q8-group-controller || goto fail
+call npm.cmd ci --omit=dev --ignore-scripts --no-audit --no-fund
 if errorlevel 1 (popd & goto fail)
 call npm.cmd test
 if errorlevel 1 (popd & goto fail)

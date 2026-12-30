@@ -1,7 +1,8 @@
 """Two operator-labelled measurements, exported together; runs only on demand."""
 import tkinter as tk
+from diagnostic_redaction import write_diagnostic
 from tkinter import ttk,filedialog
-import threading,queue,json,time
+import threading,queue,time
 from level_probe import candidates,collect,compare
 
 class LevelProbePanel(tk.Frame):
@@ -49,6 +50,6 @@ class LevelProbePanel(tk.Frame):
         path=filedialog.asksaveasfilename(parent=self,defaultextension='.json',initialfile='Q8-Level-Comparison.json',filetypes=[('JSON','*.json')])
         if not path:return
         try:
-            with open(path,'w',encoding='utf8') as f:json.dump(self.report,f,indent=2)
+            write_diagnostic(path, self.report, self.app)
             self.status.set('Comparison saved. Upload the JSON for analysis; restore your normal source volume.')
         except OSError:self.status.set('Unable to save comparison.')

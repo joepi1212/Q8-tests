@@ -8,6 +8,7 @@ import physical_mvr as pm
 RESEARCH='virtual1797011578425'
 SCOPE='Local Q8 simulator '+RESEARCH
 SCREENS=(4096,4097)
+ENGINE_TIMEOUT_SECONDS = 15
 
 def layers_for(snap,screen):
     return [l for l in snap.get('layers',[]) if l.get('layerIdObj',{}).get('type')==8 and l.get('layerIdObj',{}).get('sceneType')==2 and l.get('layerIdObj',{}).get('attachScreenId')==screen]
@@ -33,6 +34,50 @@ def read_state(directory):
     if not isinstance(data,dict) or not isinstance(data.get('presets'),list):raise ValueError('Invalid existing MVR state file; left unchanged.')
     return data
 
+class StateCache:
+    """Single-bank, Tk-thread-only cache. Treat returned data as read-only."""
+    def __init__(self):
+        self.version = None
+        self._state = None
+        self._error = None
+
+    @staticmethod
+    def signature(path):
+        try:
+            info = path.stat()
+        except FileNotFoundError:
+            return (path, None)
+        # The engine can atomically replace state.json with the same timestamp.
+        return (path, info.st_mtime_ns, info.st_size, info.st_dev, info.st_ino)
+
+    def read(self, directory):
+        path = directory / 'state.json'
+        for _ in range(2):
+            version = self.signature(path)
+            if version != self.version:
+                error = None
+                state = None
+                if version[1] is None:
+                    state = {'presets': [], 'localRecovery': {}}
+                else:
+                    try:
+                        state = read_state(directory)
+                        if not all(isinstance(row, dict) for row in state['presets']):
+                            raise ValueError('Invalid MVR preset entry.')
+                    except ValueError as exc:
+                        # A broken file must never publish old presets as current.
+                        error = str(exc)
+                    except FileNotFoundError:
+                        continue
+                    if self.signature(path) != version:
+                        continue
+                self.version, self._state, self._error = version, state, error
+            if self._error is not None:
+                raise ValueError(self._error)
+            return self._state
+        raise OSError('MVR state changed during read. Refresh the bank.')
+
+
 def eligible(device):
     return bool(device and device.sn==RESEARCH and device.host=='127.0.0.1' and device.auth and device.port)
 
@@ -40,7 +85,19 @@ def request_engine(q,directory,exe=None):
     exe=exe or Path(getattr(sys,'_MEIPASS',Path(__file__).resolve().parent))/'mvr-engine.exe'
     if not Path(exe).is_file():raise ValueError('Bundled MVR engine not found.')
     # No tokens on command line or log; original engine verifies identity independently.
-    p=subprocess.run([str(exe),str(directory)],input=json.dumps(q),text=True,encoding='utf-8',capture_output=True,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+    try:
+        p = subprocess.run(
+            [str(exe), str(directory)], input=json.dumps(q),
+            text=True, encoding='utf-8', capture_output=True,
+            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
+            timeout=ENGINE_TIMEOUT_SECONDS,
+        )
+    except subprocess.TimeoutExpired:
+        # run() kills and waits for the child. A write may already have landed.
+        raise RuntimeError(
+            f'MVR helper timed out after {ENGINE_TIMEOUT_SECONDS:g} seconds. '
+            'Result unknown. Refresh and verify the layout and presets before retrying.'
+        ) from None
     try:r=json.loads(p.stdout)
     except ValueError:raise RuntimeError('MVR engine did not return valid JSON. Recovery may be available; refresh before trying again.')
     if p.returncode or 'error' in r:raise RuntimeError(r.get('error','MVR engine rejected request.'))
@@ -49,6 +106,7 @@ def request_engine(q,directory,exe=None):
 class MVRTab(tk.Frame):
     def __init__(self,parent,app):
         super().__init__(parent,bg='#171a25');self.app=app;self.directory=state_dir(); self.project=tk.StringVar(); self.notice=tk.StringVar(value='Connect a Q8 to view current MVR layouts.'); self.key=None; self.rows={}; self.canvases={}; self.status={};self.action_buttons=[];self.last_device=None;self.selected_project=False;self.in_progress=False
+        self.state_cache = StateCache()
         top=tk.Frame(self,bg='#171a25');top.pack(fill='x',pady=(0,8));tk.Label(top,text='Multiviewer presets',font=('Segoe UI',17,'bold'),bg='#171a25',fg='#f4f5fb').pack(side='left');ttk.Button(top,text='Refresh frame',command=app.refresh).pack(side='right');
         bar=tk.Frame(self,bg='#171a25');bar.pack(fill='x',pady=4);tk.Label(bar,text='Preset project (manual)',bg='#171a25',fg='#a2acc4').pack(side='left');self.project_box=ttk.Combobox(bar,textvariable=self.project,width=25);self.project_box.pack(side='left',padx=8);self.project_box.bind('<<ComboboxSelected>>',lambda e:self.render(force=True));self.project_box.bind('<Return>',lambda e:self.render(force=True));ttk.Button(bar,text='Load bank',command=lambda:self.render(force=True)).pack(side='left');
         tk.Label(self,textvariable=self.notice,bg='#171a25',fg='#e7ba80',anchor='w',wraplength=850,justify='left').pack(fill='x',pady=(2,8));
@@ -87,14 +145,14 @@ class MVRTab(tk.Frame):
             if ww>24 and hh>15:c.create_text(x+ww/2,y+hh/2,text=name,fill='white',font=('Segoe UI',8),width=max(10,int(ww)-4))
     def render(self,force=False):
         d=self.app.device;live=self.live(); ident=getattr(d,'sn',None)
-        try:st=read_state(self.bank_directory());err=''
+        try:st=self.state_cache.read(self.bank_directory());err=''
         except Exception as e:st={'presets':[]};err=str(e)
         projects=sorted({p.get('project','') for p in st.get('presets',[]) if p.get('project') and p.get('frame')==self.bank_scope()});self.project_box.configure(values=projects)
         if ident!=self.last_device:
             self.last_device=ident
             self.project.set(projects[0] if len(projects)==1 else '')
         project=self.project.get().strip();ready=self.ready() and not err;capture_ready=self.ready('capture',allow_stale=True,allow_no_project=True) and not err;edit_ready=self.ready('rename',allow_stale=True) and not err
-        key=(ident,live,ready,capture_ready,edit_ready,project,err,json.dumps(st,sort_keys=True),tuple(json.dumps(layers_for(self.app.snap,s),sort_keys=True) for s in SCREENS))
+        key=(ident,live,ready,capture_ready,edit_ready,project,err,self.state_cache.version,tuple(json.dumps(layers_for(self.app.snap,s),sort_keys=True) for s in SCREENS))
         if key==self.key and not force:return
         self.key=key;self.notice.set(err or ('Original simulator • capture without arming; arm SIM WRITES for recall. Identity verified on every operation.' if eligible(d) else 'Physical Q8 • capture without arming; arm FRAME WRITES to recall. Recall uses existing window IDs only; no create/delete.' if live and is_physical_q8(d) else 'Connect the original research simulator via 127.0.0.1 to use saved MVR presets.'))
         for b,s,a in self.action_buttons:b.configure(state='normal' if (capture_ready if a=='capture' else ready and str(s) in (st.get('localRecovery') or {}) and st['localRecovery'][str(s)].get('project')==project) else 'disabled')
@@ -111,7 +169,7 @@ class MVRTab(tk.Frame):
         if not self.live() or not is_physical_q8(self.app.device) or self.last_device!=self.app.device.sn:return [],None
         project=self.project.get().strip()
         if not project:return [],None
-        try:st=read_state(self.bank_directory())
+        try:st=self.state_cache.read(self.bank_directory())
         except Exception:return [],None
         scope=self.bank_scope(); rows=[]
         for p in st['presets']:
@@ -123,13 +181,19 @@ class MVRTab(tk.Frame):
         if context!=ctx or not self.ready() or not any(p['id']==pid for p in rows):
             self.app.bridge.complete(jid,'failed','MVR bank changed or writes not ready');return
         try:
-            p=next(p for p in read_state(self.bank_directory())['presets'] if p['id']==pid)
+            p=next(p for p in self.state_cache.read(self.bank_directory())['presets'] if p['id']==pid)
             self.action(p['screen'],'recall',p,jid=jid)
         except Exception as e:self.app.bridge.complete(jid,'failed',str(e))
     def reject(self,jid,reason):
         self.notice.set(reason);self.app.log('MVR rejected: '+reason)
         if jid:self.app.bridge.complete(jid,'failed',reason)
         else:messagebox.showerror('MVR preset',reason,parent=self.app)
+    def operation_failed(self, message):
+        # Called on the Tk thread before any error dialog opens.
+        self.in_progress = False
+        self.key = None
+        self.notice.set(message)
+
     def action(self,s,action,p=None,jid=None):
         a=self.app;d=a.device
         if not jid and a.polling:
@@ -171,5 +235,5 @@ class MVRTab(tk.Frame):
                 self.in_progress=False
                 a.snap,_=result;a.render();a.log('MVR '+str(s-4095)+' '+action+' completed.');self.render(force=True);self.notice.set('MVR '+str(s-4095)+' '+action+' completed. Readback refreshed.')
             self.in_progress=True
-            a.run(task,done,jid=jid,quiet=bool(jid))
+            a.run(task,done,jid=jid,quiet=bool(jid),on_error=self.operation_failed)
         submit()

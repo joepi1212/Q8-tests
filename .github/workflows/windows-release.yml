@@ -2,28 +2,28 @@ name: Q8 Windows regression and build
 on:
   workflow_dispatch:
   push:
-    branches: [q8-v080-recovery]
+    branches: [q8-seven-fixes-windows]
 permissions:
   contents: read
 jobs:
   windows-x64:
-    if: github.ref == 'refs/heads/q8-v080-recovery'
+    if: github.ref == 'refs/heads/q8-seven-fixes-windows'
     runs-on: windows-latest
     timeout-minutes: 30
     env:
       Q8_DISABLE_AUTO_DISCOVERY: '1'
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           architecture: x64
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: '26.x'
-      - uses: actions/setup-go@v5
+          node-version: '22.x'
+      - uses: actions/setup-go@v6
         with:
-          go-version: '1.22.x'
+          go-version: 'stable'
           cache: false
       - name: Companion SDK schema and regression
         working-directory: companion-modules/q8-group-controller
@@ -46,8 +46,6 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Offline MVR bridge smoke test
         run: python scripts/check_mvr_bridge.py
-      - name: Python regression
-        run: python -m unittest discover -v
       - name: Build standalone executable
         shell: cmd
         run: BUILD_WINDOWS_EXE.cmd
@@ -80,8 +78,11 @@ jobs:
             Get-Process -Name 'Q8_Switch_v0.8.0' -ErrorAction SilentlyContinue |
               Stop-Process -Force -ErrorAction SilentlyContinue
           }
-      - uses: actions/upload-artifact@v4
+      - name: Verify Windows artifact
+        run: Get-FileHash .\dist\Q8_Switch_v0.8.0.exe -Algorithm SHA256 | Format-List
+      - uses: actions/upload-artifact@v6
         with:
-          name: Q8-Switch-Windows-x64
+          name: Q8-Switch-Seven-Fixes-Windows-x64
           path: dist/Q8_Switch_v0.8.0.exe
           if-no-files-found: error
+

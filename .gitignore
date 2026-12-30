@@ -1,0 +1,33 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.buildenv/
+.pytest_cache/
+.coverage
+
+# Local build output
+/build/
+/dist/
+/Q8_Switch_*.spec
+node_modules/
+npm-debug.log*
+
+# Local settings, diagnostics and show data
+.env
+.env.*
+!.env.example
+companion-token.txt
+state.json
+config.json
+Q8-diagnostics*.json
+Q8-Audio-Diagnostics*.json
+Q8-Level-Comparison*.json
+*.pcap
+*.pcapng
+*.uprj
+
+# Desktop metadata
+Thumbs.db
+.DS_Store

@@ -1,4 +1,5 @@
 import tkinter as tk
+from diagnostic_redaction import write_diagnostic
 from tkinter import ttk,messagebox,simpledialog,filedialog
 import threading,copy,json,time,sys,shutil,os,uuid
 from pathlib import Path
@@ -219,7 +220,7 @@ class App(tk.Tk):
         if self.online:self.status.set(self.connection_status())
     def count(self):
         n=len(self.tree.selection()); self.summary.set(f'{n} selected / {len(self.tree.get_children())} available'); enabled=(not self.busy or self.polling) and n>0 and (self.device is None or ((is_virtual(self.device) or is_physical_q8(self.device)) and self.armed.get() and self.online and time.monotonic()-self.last_readback<15 and (is_virtual(self.device) or self.mode.get()=='Native backup pairs'))); states={self.tree.item(k,'tags')[0] for k in self.tree.selection() if self.tree.item(k,'tags')} if self.online and (self.device is None or time.monotonic()-self.last_readback<15) else set(); self.mainbtn.show_disabled_color=states=={'MAIN'}; self.bubtn.show_disabled_color=states=={'BACKUP'}; self.mainbtn.configure(color=GREEN if states=={'MAIN'} else '#414963',state='normal' if enabled else 'disabled'); self.bubtn.configure(color=BACKUP_RED if states=={'BACKUP'} else '#414963',state='normal' if enabled else 'disabled'); self.publish()
-    def run(self,task,done,*,quiet=False,jid=None,polling=False):
+    def run(self,task,done,*,quiet=False,jid=None,polling=False,on_error=None):
         if self.busy:return
         self.busy=True; self.polling=polling
         if not polling:
@@ -230,6 +231,7 @@ class App(tk.Tk):
             self.busy=False; self.polling=False; self.connectbtn.configure(state='normal'); self.refreshbtn.configure(state='normal')
             if err:
                 self.armed.set(False); self.online=False; self.status.set('OFFLINE / UNVERIFIED • refresh before arming'); self.log('ERROR: '+err); self.bridge.complete(jid,'failed',err)
+                if on_error is not None: on_error(err)
                 if not quiet:messagebox.showerror('Q8 controller',err)
             else:
                 self.online=True; self.last_readback=time.monotonic(); done(val); self.bridge.complete(jid,'confirmed')
@@ -238,7 +240,21 @@ class App(tk.Tk):
                 generation,callback=self.local_pending; self.local_pending=None
                 if not err and generation==self.generation:self.after(0,callback)
                 else:self.log('Local switch cancelled: device readback failed or configuration changed.')
+        def expired():
+            # No device operation started. Keep verified readback and arm state.
+            self.busy = self.polling = False
+            self.connectbtn.configure(state='normal')
+            self.refreshbtn.configure(state='normal')
+            self.log('Companion command expired before execution.')
+            if on_error is not None:
+                on_error('Command expired before execution.')
+            self.count()
+            self.render_groups()
+
         def worker():
+            if jid and not self.bridge.begin(jid):
+                self.after(0, expired)
+                return
             try: val=task(); self.after(0,lambda:finish(val,None))
             except Exception as e:
                 err=str(e); self.after(0,lambda:finish(None,err))
@@ -450,6 +466,7 @@ class App(tk.Tk):
         mvr_rows,mvr_context=self.mvr_tab.remote_state() if hasattr(self,'mvr_tab') else ([],None)
         self.bridge.publish({'audio_inputs':self.audio_tab.embedded_status() if hasattr(self,'audio_tab') else [],'mvr_presets':mvr_rows,'mvr_context':mvr_context,'feedback_fresh':fresh,'readback_age_seconds':round(age,2),'refresh_in_progress':self.polling,'not_ready_reason':reason,'version':'0.8.0','device':self.context,'context':f'{self.context}:{self.generation}','online':connected and self.online,'demo':not connected,'armed':self.armed.get(),'remote_enabled':self.remote_enabled.get(),'ready':ready,'global_state':aggregate_state(self.snap,self.groups,connected and self.online),'groups':[{'id':g['id'],'name':g['name'],'mode':g['mode'],'state':group_state(self.snap,g) if self.online else 'OFFLINE'} for g in self.groups if connected and (not physical or g['mode']=='pairs')]})
     def remote_tick(self):
+        self.bridge.expire()
         self.publish()
         for _ in range(16):
             try: method,route,code,detail=self.bridge.events.get_nowait()
@@ -532,8 +549,10 @@ class App(tk.Tk):
         path=filedialog.asksaveasfilename(parent=self,defaultextension='.json',initialfile='Q8-diagnostics.json',filetypes=[('JSON','*.json')])
         if not path:return
         try:
-            with open(path,'w',encoding='utf-8') as f: json.dump({'version':'0.8.0','snapshot':self.snap,'maps':self.maps,'groups':self.groups,'log':self.logbox.get('1.0','end')},f,indent=2)
-            self.log('Diagnostics exported; no authentication token included.')
+            report = {'version': '0.8.0', 'snapshot': self.snap, 'maps': self.maps,
+                      'groups': self.groups, 'log': self.logbox.get('1.0', 'end')}
+            write_diagnostic(path, report, self)
+            self.log('Filtered diagnostics saved. Review device names and network addresses before sharing.')
         except Exception as e:messagebox.showerror('Diagnostics',str(e))
     def close(self):
         if self.mvr_tab.in_progress and self.busy:

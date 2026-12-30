@@ -1,4 +1,6 @@
 """Loopback-only Companion HTTP bridge. No Tk access from HTTP threads."""
+from collections import deque
+import time
 import json, secrets, threading, queue, hmac, uuid, re
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
@@ -6,14 +8,75 @@ from urllib.parse import urlsplit
 def companion_header(token):
     return json.dumps({'Authorization':'Bearer '+token}, separators=(',', ':'))
 
+# Local IPC only. Convert the optional sender deadline to monotonic time once.
+QUEUE_SECONDS = 1.5
+EXPIRED = 'Command expired before execution. No command sent to the Q8.'
+
+
+class CommandQueue:
+    """Bounded FIFO with the original four-field interface for consumers."""
+    def __init__(self, bridge):
+        self.bridge = bridge
+        self.items = deque()
+        self.maxsize = 16
+
+    def put_nowait(self, item, *, deadline=None):
+        b = self.bridge
+        with b.lock:
+            b.expire()
+            if len(self.items) >= self.maxsize:
+                raise queue.Full
+            limit = time.monotonic() + QUEUE_SECONDS
+            b.deadlines[item[0]] = limit if deadline is None else min(limit, deadline)
+            self.items.append(item)
+
+    put = put_nowait
+
+    def get_nowait(self):
+        with self.bridge.lock:
+            self.bridge.expire()
+            if not self.items:
+                raise queue.Empty
+            return self.items.popleft()
+
+    def qsize(self):
+        with self.bridge.lock:
+            self.bridge.expire()
+            return len(self.items)
+
+    def empty(self):
+        return self.qsize() == 0
+
+
 class Bridge:
     def __init__(self,port=8765,token=None):
-        self.token=token or secrets.token_urlsafe(24); self.queue=queue.Queue(maxsize=16); self.lock=threading.Lock(); self.status={}; self.jobs={}; self.server=None; self.port=port; self.events=queue.Queue(maxsize=128)
+        self.token=token or secrets.token_urlsafe(24); self.lock=threading.RLock(); self.deadlines={}; self.queue=CommandQueue(self); self.status={}; self.jobs={}; self.server=None; self.port=port; self.events=queue.Queue(maxsize=128)
+    def expire(self):
+        # Called on ticks and HTTP requests, including while Tk is blocked.
+        with self.lock:
+            now = time.monotonic()
+            stale = {jid for jid, limit in self.deadlines.items() if now >= limit}
+            if not stale:
+                return
+            self.queue.items = deque(row for row in self.queue.items if row[0] not in stale)
+            for jid in stale:
+                self.complete(jid, 'failed', EXPIRED)
+
+    def begin(self, jid):
+        # Claim once, immediately before the worker starts device operations.
+        with self.lock:
+            self.expire()
+            if self.deadlines.pop(jid, None) is None:
+                return False
+            self.jobs[jid] = {'job': jid, 'state': 'running', 'detail': ''}
+            return True
+
     def publish(self,status):
         with self.lock:self.status=status
     def complete(self,jid,state,detail=''):
         if jid:
             with self.lock:
+                self.deadlines.pop(jid, None)
                 self.jobs[jid]={'job':jid,'state':state,'detail':detail}
                 while len(self.jobs)>128:self.jobs.pop(next(iter(self.jobs)))
     def start(self):
@@ -45,6 +108,7 @@ class Bridge:
                         if gid=='all':group={'id':'all','name':'ALL NATIVE GROUPS','state':b.status.get('global_state','UNKNOWN')}
                         code=200 if group else 404; data={**group,'online':b.status.get('online',False),'ready':b.status.get('ready',False),'remote_enabled':b.status.get('remote_enabled',False)} if group else {'error':'Unknown group'}
                     elif p.startswith('/api/v1/jobs/'):
+                        b.expire()
                         data=b.jobs.get(p.rsplit('/',1)[-1]); code=200 if data else 404; data=data or {'error':'Unknown job'}
                     else:code=404; data={'error':'Unknown endpoint'}
                 self.reply(code,data)
@@ -53,13 +117,35 @@ class Bridge:
                 p=urlsplit(self.path).path.strip('/').split('/')
                 mvr=len(p)==5 and p[:3]==['api','v1','mvr'] and p[4]=='recall' and re.fullmatch('[a-f0-9]{32}',p[3])
                 if not mvr and (len(p)!=5 or p[:3]!=['api','v1','groups'] or p[4] not in ('main','backup','toggle')):return self.reply(404,{'error':'Unknown endpoint'})
+                deadline = time.monotonic() + QUEUE_SECONDS
+                headers = self.headers.get_all('X-Q8-Deadline-Ms', [])
+                if headers:
+                    if len(headers) != 1 or not re.fullmatch(r'[0-9]{1,15}', headers[0]):
+                        return self.reply(400, {'error': 'Invalid command deadline'})
+                    deadline = min(deadline, time.monotonic() + int(headers[0])/1000 - time.time())
+                error = None
                 with b.lock:
-                    status=b.status; valid=any(g['id']==p[3] for g in status.get('mvr_presets',[])) and bool(status.get('mvr_context')) if mvr else p[3]=='all' or any(g['id']==p[3] for g in status.get('groups',[]))
-                    if not valid:return self.reply(404,{'error':'Unknown group'})
-                    if not status.get('remote_enabled') or not status.get('ready'):return self.reply(409,{'error':status.get('not_ready_reason') or 'Controller disarmed, offline or busy'})
-                    jid=uuid.uuid4().hex; context=status.get('context'); b.jobs[jid]={'job':jid,'state':'queued','detail':''}
-                    try:b.queue.put_nowait((jid,'mvr:'+p[3],status['mvr_context'],context) if mvr else (jid,p[3],p[4].upper(),context))
-                    except queue.Full:b.jobs.pop(jid,None);return self.reply(503,{'error':'Queue full'})
+                    status = b.status
+                    valid = (any(g['id'] == p[3] for g in status.get('mvr_presets', []))
+                             and bool(status.get('mvr_context'))) if mvr else (
+                             p[3] == 'all' or any(g['id'] == p[3] for g in status.get('groups', [])))
+                    if time.monotonic() >= deadline:
+                        error = (408, EXPIRED)
+                    elif not valid:
+                        error = (404, 'Unknown group')
+                    elif not status.get('remote_enabled') or not status.get('ready'):
+                        error = (409, status.get('not_ready_reason') or 'Controller disarmed, offline or busy')
+                    else:
+                        jid = uuid.uuid4().hex
+                        gid = 'mvr:' + p[3] if mvr else p[3]
+                        target = status['mvr_context'] if mvr else p[4].upper()
+                        try:
+                            b.queue.put_nowait((jid, gid, target, status.get('context')), deadline=deadline)
+                            b.jobs[jid] = {'job': jid, 'state': 'queued', 'detail': ''}
+                        except queue.Full:
+                            error = (503, 'Queue full')
+                if error:
+                    return self.reply(error[0], {'error': error[1]})
                 self.reply(202,{'job':jid,'state':'queued'})
         self.server=ThreadingHTTPServer(('127.0.0.1',self.port),Handler); self.server.daemon_threads=True; self.port=self.server.server_address[1]
         threading.Thread(target=self.server.serve_forever,daemon=True).start()

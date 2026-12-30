@@ -77,7 +77,7 @@ def recall_limitation(p,s):
     except (ValueError,KeyError,TypeError) as e:return str(e)
     return ''
 
-def apply(d,s,target,before):
+def apply(d,s,target,before,*,before_first_write=None):
     ids=validate(target,s); current=target_layers(before,s)
     if ids!=validate(current,s):raise ValueError('Window IDs/count changed. Recreate the matching windows in PixelFlow and capture a new preset. No write sent.')
     initial=protected(before,s); wanted={l['layerId']:projection(l) for l in target}
@@ -86,7 +86,11 @@ def apply(d,s,target,before):
         if protected(snap,s)!=initial or validate(target_layers(snap,s),s)!=ids:raise ValueError('Non-target state or window membership changed; stopped. Refresh and inspect recovery.')
         return snap
     def same(snap):return {l['layerId']:projection(l) for l in target_layers(snap,s)}==wanted
-    if same(before):return checked()
+    if same(before):
+        verified = checked()
+        if not same(verified):
+            raise ValueError('MVR layout changed during verification. No write sent; refresh before retrying.')
+        return verified
     for attr in ATTRS:
         snap=checked(); current={l['layerId']:l for l in target_layers(snap,s)}; rows=[]
         for l in target:
@@ -103,6 +107,9 @@ def apply(d,s,target,before):
                 row[key]=p[key]
             rows.append(row)
         if rows:
+            if before_first_write is not None:
+                before_first_write(snap)
+                before_first_write = None
             identity(d)
             # Dedicated, fixed MVR path; the original generic physical API guard stays intact.
             response=d.request(f'http://{d.host}:{d.port}{BASE}/layers/{attr}','PUT',rows,True)
@@ -136,9 +143,20 @@ def operate(d,root,q):
     if not p or p['frame']!=scope(d) or p['screen']!=s or p['project']!=project:raise ValueError('No preset/recovery for this frame/project/bank')
     if p.get('catalog')!=json.loads(json.dumps(catalog(before))):raise ValueError('Input or crop definitions changed; capture a new preset. No write sent.')
     if validate(p['layers'],s)!=validate(target_layers(before,s),s):raise ValueError('Window IDs/count changed; no write sent.')
-    recovery=record(d,s,project,'Before recall',before)
-    # Persist recovery before first network write. Keep original undo on failed undo.
-    if action!='undo':st['localRecovery'][str(s)]=recovery;save(root,st)
-    after=apply(d,s,p['layers'],before)
-    if action=='undo':st['localRecovery'][str(s)]=recovery;save(root,st)
+    # A match, including one reached during preflight, must leave Undo intact.
+    recovery = None
+
+    def prepare_recovery(snap):
+        nonlocal recovery
+        recovery = record(d, s, project, 'Before recall', snap)
+        if action == 'recall':
+            # A failed save must stop the first PUT.
+            st['localRecovery'][str(s)] = recovery
+            save(root, st)
+
+    after = apply(d, s, p['layers'], before, before_first_write=prepare_recovery)
+    if action == 'undo' and recovery is not None:
+        # Replace the old recovery only after a real, verified Undo.
+        st['localRecovery'][str(s)] = recovery
+        save(root, st)
     return after

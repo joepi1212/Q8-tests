@@ -28,3 +28,37 @@ test('embedded feedback options register without adding any switch actions',()=>
  Module._load=function(name,...args){if(name==='@companion-module/base')return {InstanceBase:Base,InstanceStatus:{Ok:'ok',ConnectionFailure:'fail',Connecting:'connecting'}};return old.call(this,name,...args)};let Type;try{delete require.cache[require.resolve('./main')];Type=require('./main')}finally{Module._load=old}
  const m=new Type();const id='1280:0';m.apply({...snapshot,audio_inputs:[{id,name:'Playback',channel:0,status:'AUDIO_LOST'}]});assert(m.presets.all_main);assert.equal(m.feedbacks.audio_live.options[0].choices[0].id,id);assert.equal(m.feedbacks.audio_state.callback({options:{input:id,state:'AUDIO_LOST'}}),true);assert.equal(m.feedbacks.audio_live.callback({options:{input:id}}).bgcolor,0xc8343f);assert(!Object.keys(m.actions).some(k=>k.startsWith('audio')));m.apply(null);assert.equal(m.feedbacks.audio_state.callback({options:{input:id,state:'AUDIO_LOST'}}),false)
 })
+
+test('group and MVR POSTs carry a deadline and expired jobs are never retried', async () => {
+ const Module = require('node:module'), old = Module._load
+ let Type
+ try {
+  Module._load = function(name,...args) {
+   if (name === '@companion-module/base') return {InstanceBase:class {log(){} setVariableValues(){}}}
+   return old.call(this,name,...args)
+  }
+  delete require.cache[require.resolve('./main')]
+  Type = require('./main')
+ } finally { Module._load = old }
+ const seen = []
+ const server = http.createServer((req,res)=>{
+  seen.push([req.method,req.headers['x-q8-deadline-ms']])
+  res.setHeader('Content-Type','application/json')
+  res.end(JSON.stringify(req.method === 'POST'
+   ? {job:'a'.repeat(32),state:'queued'}
+   : {state:'failed',detail:'Command expired before execution'}))
+ })
+ await new Promise(r=>server.listen(0,'127.0.0.1',r))
+ const m = new Type()
+ m.config = {port:server.address().port,token:'good'}
+ m.epoch = 1
+ const now = Date.now
+ try {
+  Date.now = () => 1700000000000
+  await assert.rejects(m.switch('all','toggle'),/expired/)
+  await assert.rejects(m.recallMvr('b'.repeat(32)),/expired/)
+  assert.equal(m.switching,false)
+  const pair = [['POST','1700000001500'],['GET',undefined]]
+  assert.deepEqual(seen,[...pair,...pair])
+ } finally { Date.now = now; server.close() }
+})

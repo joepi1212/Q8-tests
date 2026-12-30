@@ -10,13 +10,15 @@ function operational(g,target){
  steps:[{down:[{actionId:'switch_'+target,options:{group:g.id}}],up:[]}],
  feedbacks:states.map(st=>{const sample={online:st!=='OFFLINE',feedback_fresh:st!=='STALE',global_state:st,groups:[{id:g.id,name:label,state:st}]};return {feedbackId:'is_state',options:{group:g.id,state:st},style:style(sample,g.id,target)}})}
 }
+// Queue age is separate from confirmation time for an operation already running.
+const queueLimitMs = 1500
 const delay=ms=>new Promise(r=>setTimeout(r,ms))
 class Q8Group extends InstanceBase {
  async init(config){await this.configUpdated(config)}
  async configUpdated(config){this.epoch=(this.epoch||0)+1;clearTimeout(this.timer);this.config=config;this.snapshot=null;this.groupsKey='[]';this.knownGroups=[];this.knownMvr=[];this.knownAudio=[];this.log('info','Q8 controller module repair 0.5.7 starting (compatible module version 0.5.4)');this.define();this.checkFeedbacks('live','is_state','mvr_match','audio_live','audio_state');this.reportStatus(InstanceStatus.Connecting);this.poll(this.epoch)}
  async destroy(){this.epoch++;clearTimeout(this.timer);this.snapshot=null}
  getConfigFields(){return [{type:'number',id:'port',label:'Local controller port',default:8765,min:1,max:65535,width:4},{type:'textinput',id:'token',label:'Module token (from controller)',default:'',width:8}]}
- call(path,method){const p=Number(this.config.port||8765),t=String(this.config.token||'').trim();if(!t)throw Error('Copy Module Token from Q8 Controller');return request(p,t,path,method)}
+ call(path,method){const p=Number(this.config.port||8765),t=String(this.config.token||'').trim();if(!t)throw Error('Copy Module Token from Q8 Controller');return request(p,t,path,method,method==='POST'?Date.now()+queueLimitMs:undefined)}
  define(){const choices=[{id:'all',label:'ALL NATIVE GROUPS'},...(this.knownGroups||[]).filter(g=>validId(g.id)&&g.id!=='all').map(g=>({id:g.id,label:g.name}))];const groupOption={type:'dropdown',id:'group',label:'Group',default:'all',choices};const direction={type:'dropdown',id:'target',label:'Button function',default:'main',choices:[{id:'main',label:'MAIN'},{id:'backup',label:'BACKUP'},{id:'toggle',label:'Toggle MAIN / BACKUP'}]};
  const mvrChoices=(this.knownMvr||[]).map(p=>({id:p.id,label:`MVR ${p.screen-4095} — ${p.name}`}));const mvrOption={type:'dropdown',id:'preset',label:'MVR preset',default:mvrChoices[0]?.id||'none',choices:mvrChoices.length?mvrChoices:[{id:'none',label:'No physical MVR presets'}]};
  const audioChoices=(this.knownAudio||[]).map(r=>({id:r.id,label:r.name+(r.channel>=0?' CH '+(r.channel+1):'')}));const audioOption={type:'dropdown',id:'input',label:'Embedded input channel',default:audioChoices[0]?.id||'none',choices:audioChoices.length?audioChoices:[{id:'none',label:'No detected embedded inputs'}]};
