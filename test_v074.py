@@ -25,7 +25,8 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(choose_adapter('169.254.8.9',rows,8,'192.168.0.176'),'169.254.10.4')
             self.assertEqual(choose_adapter('192.168.0.176',rows),'192.168.0.10')
     def test_local_sap_and_two_flows(self):
-        rows=adapters()
+        try:rows=adapters()
+        except PermissionError as exc:self.skipTest(f"Adapter enumeration denied: {exc}")
         if not rows:self.skipTest('No network adapter')
         ip=next(iter(rows));idx=rows[ip][0];d=None;b=MonitorBank();tx=socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
         try:

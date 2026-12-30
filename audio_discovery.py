@@ -12,11 +12,12 @@ class Announcement:
     source_hint: bool=False
     deleted: bool=False
 
-def parse_sap(packet):
+def parse_sap(packet, *, lab_only=False):
     if not 8<=len(packet)<=65535: raise ValueError('Invalid SAP size')
     flags,auth,ident=struct.unpack_from('!BBH',packet)
     if flags>>5!=1 or flags&0x1b: raise ValueError('Only clear, uncompressed IPv4 SAP supported')
     origin=socket.inet_ntoa(packet[4:8]); key=(origin,ident); offset=8+auth*4
+    if lab_only and origin!='127.0.0.1':raise ValueError('Non-loopback SAP origin in packet lab')
     if offset>=len(packet): raise ValueError('Truncated SAP')
     body=packet[offset:]
     if body.startswith(b'application/sdp\0'):body=body[len(b'application/sdp\0'):]
@@ -29,13 +30,16 @@ def parse_sap(packet):
         # Origin is a candidate, not guaranteed to be the media transmitter.
         source=origins[0][5];hint=True
     else:source=''
-    return Announcement(key,parse_sdp(sdp,source),hint)
+    return Announcement(key,parse_sdp(sdp,source,lab_only=lab_only),hint)
 
 class Discovery:
-    def __init__(self,interfaces):
+    def __init__(self,interfaces, *, lab_only=False, port=9875):
+        if lab_only and tuple(interfaces)!=('127.0.0.1',):raise ValueError('Packet lab discovery must use loopback only')
+        if not lab_only and port!=9875:raise ValueError('Production SAP uses port 9875')
+        self.lab_only=lab_only
         self.sock=socket.socket(socket.AF_INET,socket.SOCK_DGRAM,socket.IPPROTO_UDP);self.stop_event=threading.Event();self.lock=threading.Lock();self.items={};self.error=None;self.ignored=0;self.joined=[];self.failures=[]
         try:
-            self.sock.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);self.sock.bind(('',9875));self.reader=PacketReader(self.sock)
+            self.sock.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1);self.sock.bind(('',port));self.port=self.sock.getsockname()[1];self.reader=PacketReader(self.sock)
             for interface in interfaces:
                 for group in SAP_GROUPS:
                     try:self.sock.setsockopt(socket.IPPROTO_IP,socket.IP_ADD_MEMBERSHIP,socket.inet_aton(group)+socket.inet_aton(interface));self.joined.append((group,interface))
@@ -46,7 +50,7 @@ class Discovery:
         self.thread=threading.Thread(target=self._loop,daemon=True);self.thread.start()
     def ingest(self,data,now=None,ingress=0):
         now=time.monotonic() if now is None else now
-        try:a=parse_sap(data)
+        try:a=parse_sap(data,lab_only=self.lab_only)
         except (ValueError,UnicodeError,OverflowError,IndexError):
             with self.lock:self.ignored+=1
             return
@@ -64,7 +68,7 @@ class Discovery:
                 except BlockingIOError:continue
                 if r:
                     data,src,dst,idx=r
-                    if dst in SAP_GROUPS:self.ingest(data,ingress=idx)
+                    if dst in SAP_GROUPS and (not self.lab_only or src=='127.0.0.1'):self.ingest(data,ingress=idx)
         except OSError as e:
             if not self.stop_event.is_set():self.error=str(e)
         finally:self.sock.close()

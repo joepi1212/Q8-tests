@@ -39,14 +39,13 @@ class ExpiryTests(unittest.TestCase):
         with response:
             return response.code, json.load(response)
 
-    def test_modal_drops_group_and_recall_even_after_dialog_closes(self):
+    def test_modal_drops_groups_even_after_dialog_closes(self):
         a = self.app
         pid = 'a' * 32
-        a.mvr_tab = Mock()
-        a.mvr_tab.remote_state.return_value = ([{'id': pid}], 'bank')
+        self.assertEqual(self.http('mvr/' + pid + '/recall')[0], 404)
         a.publish()
         jobs = []
-        for path in ('groups/all/toggle', 'mvr/' + pid + '/recall'):
+        for path in ('groups/all/toggle', 'groups/all/backup'):
             code, data = self.http(path)
             self.assertEqual(code, 202)
             jobs.append(data['job'])
@@ -58,7 +57,6 @@ class ExpiryTests(unittest.TestCase):
         a.grab_current = lambda: None
         a.remote_tick()
         a.group_switch.assert_not_called()
-        a.mvr_tab.remote_recall.assert_not_called()
         for job in jobs:
             code, data = self.http('jobs/' + job)
             self.assertEqual((code, data['state']), (200, 'failed'))

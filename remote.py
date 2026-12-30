@@ -50,7 +50,7 @@ class CommandQueue:
 
 class Bridge:
     def __init__(self,port=8765,token=None):
-        self.token=token or secrets.token_urlsafe(24); self.lock=threading.RLock(); self.deadlines={}; self.queue=CommandQueue(self); self.status={}; self.jobs={}; self.server=None; self.port=port; self.events=queue.Queue(maxsize=128)
+        self.token=token or secrets.token_urlsafe(24); self.lock=threading.RLock(); self.deadlines={}; self.queue=CommandQueue(self); self.status={}; self.status_at=0.; self.jobs={}; self.server=None; self.port=port; self.events=queue.Queue(maxsize=128)
     def expire(self):
         # Called on ticks and HTTP requests, including while Tk is blocked.
         with self.lock:
@@ -72,7 +72,7 @@ class Bridge:
             return True
 
     def publish(self,status):
-        with self.lock:self.status=status
+        with self.lock:self.status=status;self.status_at=time.monotonic()
     def complete(self,jid,state,detail=''):
         if jid:
             with self.lock:
@@ -101,7 +101,13 @@ class Bridge:
                 p=urlsplit(self.path).path
                 if not self.authorized():return self.reply(401,{'error':'Bearer token required'})
                 with b.lock:
-                    if p=='/api/v1/status': data=b.status; code=200
+                    if p=='/api/v1/status':
+                        data=b.status; code=200
+                        # A hung GUI must never leave received level feedback looking live.
+                        if data.get('audio_rx') and time.monotonic()-b.status_at>1.25:
+                            data={**data,'audio_rx':[{**row,'fresh':False,'sample_valid':False,
+                                'status':'STALE','peak_dbfs':None,'rms_dbfs':None,'hold_dbfs':None,
+                                'full_scale_samples':0} for row in data['audio_rx']]}
                     elif p.startswith('/api/v1/groups/') and p.endswith('/status'):
                         gid=p.split('/')[-2]
                         group=next((g for g in b.status.get('groups',[]) if g['id']==gid),None)
@@ -115,8 +121,7 @@ class Bridge:
             def do_POST(self):
                 if not self.authorized():return self.reply(401,{'error':'Bearer token required'})
                 p=urlsplit(self.path).path.strip('/').split('/')
-                mvr=len(p)==5 and p[:3]==['api','v1','mvr'] and p[4]=='recall' and re.fullmatch('[a-f0-9]{32}',p[3])
-                if not mvr and (len(p)!=5 or p[:3]!=['api','v1','groups'] or p[4] not in ('main','backup','toggle')):return self.reply(404,{'error':'Unknown endpoint'})
+                if (len(p)!=5 or p[:3]!=['api','v1','groups'] or p[4] not in ('main','backup','toggle')):return self.reply(404,{'error':'Unknown endpoint'})
                 deadline = time.monotonic() + QUEUE_SECONDS
                 headers = self.headers.get_all('X-Q8-Deadline-Ms', [])
                 if headers:
@@ -126,8 +131,7 @@ class Bridge:
                 error = None
                 with b.lock:
                     status = b.status
-                    valid = (any(g['id'] == p[3] for g in status.get('mvr_presets', []))
-                             and bool(status.get('mvr_context'))) if mvr else (
+                    valid = (
                              p[3] == 'all' or any(g['id'] == p[3] for g in status.get('groups', [])))
                     if time.monotonic() >= deadline:
                         error = (408, EXPIRED)
@@ -137,8 +141,8 @@ class Bridge:
                         error = (409, status.get('not_ready_reason') or 'Controller disarmed, offline or busy')
                     else:
                         jid = uuid.uuid4().hex
-                        gid = 'mvr:' + p[3] if mvr else p[3]
-                        target = status['mvr_context'] if mvr else p[4].upper()
+                        gid = p[3]
+                        target = p[4].upper()
                         try:
                             b.queue.put_nowait((jid, gid, target, status.get('context')), deadline=deadline)
                             b.jobs[jid] = {'job': jid, 'state': 'queued', 'detail': ''}

@@ -92,7 +92,7 @@ class RedactionTests(unittest.TestCase):
         self.assertEqual(row['channel_fields'],['peak'])
 
     def test_audio_export_filters_discovery_and_status(self):
-        tab = Mock(app=self.app, network=[], choices=[], panels=[])
+        tab = Mock(app=self.app, network_status=Mock(return_value=[]), network=[], choices=[], panels=[])
         tab.fresh_snapshot.return_value = {}
         tab.dante.snapshot.return_value = ([],[],{'adapter':'http://CANARY'},None)
         tab.embedded_status.return_value = [self.payload]

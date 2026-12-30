@@ -14,4 +14,10 @@ const audioStates=['AVAILABLE','AUDIO_LOST','VIDEO_LOST','MUTED','TEST_TONE','NO
 const validAudioId=id=>typeof id==='string'&&/^\d{1,10}:(?:-1|\d{1,2})$/.test(id)
 function audioState(s,id){if(!s?.online||!s.feedback_fresh||!validAudioId(id))return 'UNKNOWN';const st=s.audio_inputs?.find(r=>r.id===id)?.status;return audioStates.includes(st)?st:'UNKNOWN'}
 function audioStyle(s,id){const st=audioState(s,id);const row=s?.audio_inputs?.find(r=>r.id===id);const name=row?row.name+(row.channel>=0?' CH '+(row.channel+1):''):'Input audio';const bg=st==='AVAILABLE'?colors.MAIN:['AUDIO_LOST','VIDEO_LOST'].includes(st)?colors.BACKUP:['MUTED','TEST_TONE'].includes(st)?colors.MIXED:colors.EMPTY;return {text:name+'\n'+st.replaceAll('_',' '),bgcolor:bg,color:0xffffff}}
-module.exports={colors,validId,group,state,style,request,audioStates,validAudioId,audioState,audioStyle}
+const rxStates=['SIGNAL','LOW','SILENT','CLIP','WAITING','NO_PACKETS','ERROR','STALE','UNKNOWN']
+const validRxId=id=>typeof id==='string'&&/^rx-[a-f0-9]{24}$/.test(id)
+function rxRow(s,id){return validRxId(id)&&Array.isArray(s?.audio_rx)?s.audio_rx.find(r=>r.id===id&&r.source==='aes67_pcm'):undefined}
+function rxState(s,id){const r=rxRow(s,id);if(!r)return 'UNKNOWN';if(r.fresh!==true)return 'STALE';if(!rxStates.includes(r.status))return 'UNKNOWN';if(['SIGNAL','LOW','SILENT','CLIP'].includes(r.status)&&r.sample_valid!==true)return 'UNKNOWN';return r.status}
+function rxStyle(s,id){const r=rxRow(s,id),st=rxState(s,id),label=r?String(r.name)+' '+String(r.label||'CH '+r.channel):'AES67 RX';const value=r?.sample_valid===true&&['SIGNAL','LOW','SILENT','CLIP'].includes(st)?(Number.isFinite(r.peak_dbfs)?' '+r.peak_dbfs.toFixed(1)+' dBFS':st==='SILENT'||st==='CLIP'?' −∞ dBFS':''):'';
+ const bg=st==='SIGNAL'?colors.MAIN:['CLIP','NO_PACKETS','ERROR'].includes(st)?colors.BACKUP:st==='LOW'?colors.MIXED:colors.EMPTY;return {text:label+'\n'+st.replaceAll('_',' ')+value,bgcolor:bg,color:0xffffff}}
+module.exports={rxStates,validRxId,rxState,rxStyle,colors,validId,group,state,style,request,audioStates,validAudioId,audioState,audioStyle}
